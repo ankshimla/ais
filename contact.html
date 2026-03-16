@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Gary's Tech Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] },
+                    colors: { brand: { dark: '#0a0e1a', blue: '#0066cc', cyan: '#00d4ff', green: '#00ff88', accent: '#1e3a8a' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .circuit-bg { background-image: linear-gradient(rgba(0,102,204,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,102,204,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center space-x-3 group cursor-pointer">
+                    <div class="relative w-12 h-12">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan to-brand-blue rounded-lg transform rotate-3 group-hover:rotate-6 transition-transform"></div>
+                        <div class="absolute inset-0 bg-brand-dark rounded-lg flex items-center justify-center border border-brand-cyan/30">
+                            <i class="fas fa-microchip text-brand-cyan text-xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h1>
+                        <p class="text-xs text-gray-400 tracking-widest uppercase">Killiney Shopping Centre</p>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#services" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Services</a>
+                    <a href="about.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Pricing</a>
+                    <a href="faq.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">FAQ</a>
+                    <a href="contact.html" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-semibold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Contact</a>
+                </div>
+                <button class="md:hidden text-2xl text-brand-cyan" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#services" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Services</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">About</a>
+                <a href="pricing.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Pricing</a>
+                <a href="faq.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">FAQ</a>
+                <a href="contact.html" class="block px-3 py-2 text-brand-cyan font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-bold mb-6 font-tech">Get In <span class="gradient-text">Touch</span></h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">Have a question, need a quote, or want to book a repair? We're here to help. Reach out and we'll get back to you within 30 minutes.</p>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <a href="tel:+353123456789" class="glass-effect rounded-2xl p-6 border border-gray-800 hover:border-brand-cyan/50 transition-all text-center group">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-phone-alt text-xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">Call Us</h3>
+                    <p class="text-brand-cyan font-semibold">(01) 123 4567</p>
+                    <p class="text-gray-500 text-sm mt-1">Mon-Sat 9am-6pm</p>
+                </a>
+                <a href="https://wa.me/353123456789?text=Hi%20Gary's%20Tech%20Hub!%20I'd%20like%20to%20enquire%20about%20a%20repair." target="_blank" class="glass-effect rounded-2xl p-6 border border-gray-800 hover:border-green-500/50 transition-all text-center group">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fab fa-whatsapp text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">WhatsApp</h3>
+                    <p class="text-green-400 font-semibold">Message Us</p>
+                    <p class="text-gray-500 text-sm mt-1">Quick replies</p>
+                </a>
+                <a href="mailto:info@garystechhub.ie" class="glass-effect rounded-2xl p-6 border border-gray-800 hover:border-brand-cyan/50 transition-all text-center group">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-envelope text-xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">Email</h3>
+                    <p class="text-brand-cyan font-semibold">info@garystechhub.ie</p>
+                    <p class="text-gray-500 text-sm mt-1">We reply within 30 min</p>
+                </a>
+                <a href="https://maps.google.com/?q=Killiney+Shopping+Centre" target="_blank" class="glass-effect rounded-2xl p-6 border border-gray-800 hover:border-brand-cyan/50 transition-all text-center group">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-map-marker-alt text-xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">Visit Us</h3>
+                    <p class="text-brand-cyan font-semibold">Unit 12, Killiney SC</p>
+                    <p class="text-gray-500 text-sm mt-1">Free parking available</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form + Map -->
+    <section class="py-8 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="glass-effect rounded-3xl p-8 md:p-10 border border-gray-800">
+                    <h2 class="text-2xl font-bold mb-2 font-tech">Book Your <span class="gradient-text">Repair</span></h2>
+                    <p class="text-gray-400 mb-6 text-sm">Fill out the form and we'll get back to you within 30 minutes.</p>
+                    <form id="contactForm" class="space-y-5" onsubmit="handleSubmit(event)">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Name *</label>
+                                <input type="text" name="name" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Phone *</label>
+                                <input type="tel" name="phone" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="087 123 4567">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                            <input type="email" name="email" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="your@email.com (optional)">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Service Type *</label>
+                            <select id="serviceSelect" name="service" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors">
+                                <option value="">Select a service...</option>
+                                <option value="phone">Phone Repair</option>
+                                <option value="computer">Computer Repair</option>
+                                <option value="broadband">Broadband Setup</option>
+                                <option value="ai">AI Solutions</option>
+                                <option value="emergency">Emergency Express</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Preferred Contact Method</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="contact_method" value="phone" checked class="text-brand-cyan accent-cyan-400">
+                                    <span class="text-gray-300 text-sm">Phone</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="contact_method" value="whatsapp" class="text-brand-cyan accent-cyan-400">
+                                    <span class="text-gray-300 text-sm">WhatsApp</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="contact_method" value="email" class="text-brand-cyan accent-cyan-400">
+                                    <span class="text-gray-300 text-sm">Email</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Device & Issue Details *</label>
+                            <textarea name="details" rows="4" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="Tell us about your device (make/model) and the issue you're experiencing..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold text-lg hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Request
+                        </button>
+                        <p class="text-gray-600 text-xs text-center">We respect your privacy. Your information is never shared with third parties.</p>
+                    </form>
+                </div>
+
+                <!-- Map + Info -->
+                <div class="space-y-8">
+                    <!-- Embedded Map -->
+                    <div class="glass-effect rounded-3xl overflow-hidden border border-gray-800">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2385.8!2d-6.1063!3d53.2625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sKilliney+Shopping+Centre!5e0!3m2!1sen!2sie" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                    <!-- Opening Hours -->
+                    <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                        <h3 class="text-xl font-bold mb-4 font-tech"><i class="fas fa-clock text-brand-cyan mr-2"></i>Opening Hours</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-800">
+                                <span class="text-gray-300">Monday - Friday</span>
+                                <span class="text-brand-cyan font-semibold">9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-800">
+                                <span class="text-gray-300">Saturday</span>
+                                <span class="text-brand-cyan font-semibold">9:00 AM - 5:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-800">
+                                <span class="text-gray-300">Sunday</span>
+                                <span class="text-brand-cyan font-semibold">11:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-gray-300">Bank Holidays</span>
+                                <span class="text-orange-400 font-semibold">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                        <h3 class="text-xl font-bold mb-4 font-tech"><i class="fas fa-map-marker-alt text-brand-cyan mr-2"></i>Find Us</h3>
+                        <p class="text-gray-400 mb-4">Unit 12, Killiney Shopping Centre<br>Killiney, Co. Dublin, Ireland</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://maps.google.com/?q=Killiney+Shopping+Centre" target="_blank" class="px-5 py-2 bg-brand-blue rounded-full text-white text-sm font-semibold hover:bg-brand-cyan transition-colors flex items-center gap-2">
+                                <i class="fas fa-directions"></i> Get Directions
+                            </a>
+                            <span class="px-5 py-2 bg-green-500/20 text-green-400 rounded-full text-sm font-semibold border border-green-500/30">
+                                <i class="fas fa-parking mr-1"></i> Free Parking
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                        <h3 class="text-xl font-bold mb-4 font-tech"><i class="fas fa-share-alt text-brand-cyan mr-2"></i>Follow Us</h3>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition-colors text-lg"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 transition-colors text-lg"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-600 transition-colors text-lg"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition-colors text-lg"><i class="fab fa-google"></i></a>
+                        </div>
+                        <p class="text-gray-500 text-sm mt-3">Leave us a review on Google — we'd love to hear from you!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="glass-effect rounded-2xl p-8 max-w-md mx-4 border border-brand-cyan/30 transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <i class="fas fa-check text-3xl text-green-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Request Received!</h3>
+                <p class="text-gray-400 mb-6">Thanks for contacting Gary's Tech Hub. We'll get back to you within 30 minutes to confirm your appointment.</p>
+                <button onclick="closeModal()" class="px-6 py-2 bg-brand-blue rounded-full text-white font-semibold hover:bg-brand-cyan transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-microchip text-brand-cyan text-2xl"></i>
+                        <span class="text-2xl font-bold font-tech">Gary's Tech Hub</span>
+                    </div>
+                    <p class="text-gray-500 mb-4 max-w-sm">Professional tech repair and solutions in Killiney Shopping Centre.</p>
+                    <p class="text-sm text-gray-600">&copy; 2026 Gary's Tech Hub. All rights reserved.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Services</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="phone-repairs.html" class="hover:text-brand-cyan transition-colors">Phone Repairs</a></li>
+                        <li><a href="computer-repairs.html" class="hover:text-brand-cyan transition-colors">Computer Repairs</a></li>
+                        <li><a href="broadband.html" class="hover:text-brand-cyan transition-colors">Broadband Setup</a></li>
+                        <li><a href="ai-solutions.html" class="hover:text-brand-cyan transition-colors">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="about.html" class="hover:text-brand-cyan transition-colors">About Us</a></li>
+                        <li><a href="pricing.html" class="hover:text-brand-cyan transition-colors">Pricing</a></li>
+                        <li><a href="faq.html" class="hover:text-brand-cyan transition-colors">FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-cyan transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+                <p>Killiney Shopping Centre &bull; Unit 12 &bull; Killiney, Co. Dublin</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            document.getElementById('contactForm').reset();
+        }
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 ? 'rgba(10, 14, 26, 0.95)' : 'rgba(255, 255, 255, 0.05)';
+        });
+        // Pre-select service from URL param
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('service')) {
+            document.getElementById('serviceSelect').value = params.get('service');
+        }
+    </script>
+
+    <!-- AI Chatbot -->
+    <script src="chatbot.js"></script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/353123456789?text=Hi%20Gary's%20Tech%20Hub!%20I'd%20like%20to%20enquire%20about%20a%20repair." target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 hover:scale-110 transition-all group" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+        <span class="absolute right-16 bg-white text-gray-800 px-3 py-1 rounded-lg text-sm font-semibold shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Chat with us!</span>
+    </a>
+</body>
+</html>
