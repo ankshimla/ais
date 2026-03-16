@@ -460,33 +460,36 @@
                     <p class="text-gray-400">Fill out the form below and we'll get back to you within 30 minutes</p>
                 </div>
                 <form id="repairForm" class="space-y-6" onsubmit="handleSubmit(event)">
+                    <input type="hidden" name="_subject" value="New Repair Request from Gary's Tech Hub">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
                     <div class="grid md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
-                            <input type="text" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="Your name">
+                            <input type="text" name="name" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="Your name">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-400 mb-2">Phone</label>
-                            <input type="tel" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="087 123 4567">
+                            <input type="tel" name="phone" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="087 123 4567">
                         </div>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-400 mb-2">Service Type</label>
-                        <select id="serviceSelect" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors">
+                        <select id="serviceSelect" name="service" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors">
                             <option value="">Select a service...</option>
-                            <option value="phone">Phone Repair</option>
-                            <option value="computer">Computer Repair</option>
-                            <option value="broadband">Broadband Setup</option>
-                            <option value="ai">AI Solutions</option>
-                            <option value="emergency">Emergency Express</option>
-                            <option value="other">Other</option>
+                            <option value="Phone Repair">Phone Repair</option>
+                            <option value="Computer Repair">Computer Repair</option>
+                            <option value="Broadband Setup">Broadband Setup</option>
+                            <option value="AI Solutions">AI Solutions</option>
+                            <option value="Emergency Express">Emergency Express</option>
+                            <option value="Other">Other</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-400 mb-2">Device Details</label>
-                        <textarea rows="4" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="Tell us about your device and the issue..."></textarea>
+                        <textarea name="details" rows="4" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="Tell us about your device and the issue..."></textarea>
                     </div>
-                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold text-lg hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                    <button type="submit" id="repairSubmitBtn" class="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold text-lg hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
                         <i class="fas fa-paper-plane"></i>
                         Send Request
                     </button>
@@ -646,18 +649,39 @@
             document.getElementById('serviceSelect').value = service;
             document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         }
-        // Form Handling
+        // Form Handling — sends email via FormSubmit.co
         function handleSubmit(e) {
             e.preventDefault();
-            const modal = document.getElementById('successModal');
-            const content = document.getElementById('modalContent');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => {
-                content.classList.remove('scale-95', 'opacity-0');
-                content.classList.add('scale-100', 'opacity-100');
-            }, 10);
-            document.getElementById('repairForm').reset();
+            const form = document.getElementById('repairForm');
+            const btn = document.getElementById('repairSubmitBtn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+
+            fetch('https://formsubmit.co/ajax/hello@garystechhub.ie', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(form)))
+            })
+            .then(response => response.json())
+            .then(data => {
+                const modal = document.getElementById('successModal');
+                const content = document.getElementById('modalContent');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+                form.reset();
+            })
+            .catch(error => {
+                alert('Sorry, there was an error sending your request. Please call us on 01 588 1787.');
+            })
+            .finally(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            });
         }
         function closeModal() {
             const modal = document.getElementById('successModal');

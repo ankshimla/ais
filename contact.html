@@ -130,6 +130,9 @@
                     <h2 class="text-2xl font-bold mb-2 font-tech">Book Your <span class="gradient-text">Repair</span></h2>
                     <p class="text-gray-400 mb-6 text-sm">Fill out the form and we'll get back to you within 30 minutes.</p>
                     <form id="contactForm" class="space-y-5" onsubmit="handleSubmit(event)">
+                        <input type="hidden" name="_subject" value="New Contact from Gary's Tech Hub">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div>
                                 <label class="block text-sm font-medium text-gray-400 mb-2">Name *</label>
@@ -177,7 +180,7 @@
                             <label class="block text-sm font-medium text-gray-400 mb-2">Device & Issue Details *</label>
                             <textarea name="details" rows="4" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="Tell us about your device (make/model) and the issue you're experiencing..."></textarea>
                         </div>
-                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold text-lg hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                        <button type="submit" id="contactSubmitBtn" class="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold text-lg hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
                             <i class="fas fa-paper-plane"></i>
                             Send Request
                         </button>
@@ -300,15 +303,36 @@
     <script>
         function handleSubmit(e) {
             e.preventDefault();
-            const modal = document.getElementById('successModal');
-            const content = document.getElementById('modalContent');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => {
-                content.classList.remove('scale-95', 'opacity-0');
-                content.classList.add('scale-100', 'opacity-100');
-            }, 10);
-            document.getElementById('contactForm').reset();
+            const form = document.getElementById('contactForm');
+            const btn = document.getElementById('contactSubmitBtn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+
+            fetch('https://formsubmit.co/ajax/hello@garystechhub.ie', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(form)))
+            })
+            .then(response => response.json())
+            .then(data => {
+                const modal = document.getElementById('successModal');
+                const content = document.getElementById('modalContent');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+                form.reset();
+            })
+            .catch(error => {
+                alert('Sorry, there was an error sending your request. Please call us on 01 588 1787.');
+            })
+            .finally(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            });
         }
         function closeModal() {
             const modal = document.getElementById('successModal');

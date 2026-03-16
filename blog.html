@@ -210,9 +210,11 @@
                 <i class="fas fa-envelope-open-text text-4xl text-brand-cyan mb-4"></i>
                 <h2 class="text-2xl font-bold mb-4 font-tech">Stay <span class="gradient-text">Updated</span></h2>
                 <p class="text-gray-400 mb-6">Get tech tips, repair guides, and exclusive offers delivered to your inbox. No spam — just useful stuff.</p>
-                <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="event.preventDefault(); this.innerHTML='<p class=\'text-green-400 font-semibold py-3\'>✓ Thanks for subscribing!</p>';">
-                    <input type="email" required class="flex-1 px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="your@email.com">
-                    <button type="submit" class="px-6 py-3 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all whitespace-nowrap">Subscribe</button>
+                <form id="subscribeForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleSubscribe(event)">
+                    <input type="hidden" name="_subject" value="New Blog Subscriber - Gary's Tech Hub">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="email" name="email" required class="flex-1 px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="your@email.com">
+                    <button type="submit" id="subscribeBtn" class="px-6 py-3 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all whitespace-nowrap">Subscribe</button>
                 </form>
             </div>
         </div>
@@ -261,6 +263,29 @@
             const navbar = document.getElementById('navbar');
             navbar.style.background = window.scrollY > 50 ? 'rgba(10, 14, 26, 0.95)' : 'rgba(255, 255, 255, 0.05)';
         });
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const form = document.getElementById('subscribeForm');
+            const btn = document.getElementById('subscribeBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            fetch('https://formsubmit.co/ajax/hello@garystechhub.ie', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(form)))
+            })
+            .then(response => response.json())
+            .then(data => {
+                form.innerHTML = '<p class="text-green-400 font-semibold py-3">Thanks for subscribing!</p>';
+            })
+            .catch(error => {
+                alert('Sorry, there was an error. Please try again.');
+                btn.innerHTML = 'Subscribe';
+                btn.disabled = false;
+            });
+        }
     </script>
 
     <!-- AI Chatbot -->
