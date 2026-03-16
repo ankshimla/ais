@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Solutions | Gary's Tech Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] },
+                    colors: { brand: { dark: '#0a0e1a', blue: '#0066cc', cyan: '#00d4ff', green: '#00ff88', accent: '#1e3a8a' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .circuit-bg { background-image: linear-gradient(rgba(0,102,204,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,102,204,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center space-x-3 group cursor-pointer">
+                    <div class="relative w-12 h-12">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan to-brand-blue rounded-lg transform rotate-3 group-hover:rotate-6 transition-transform"></div>
+                        <div class="absolute inset-0 bg-brand-dark rounded-lg flex items-center justify-center border border-brand-cyan/30">
+                            <i class="fas fa-microchip text-brand-cyan text-xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h1>
+                        <p class="text-xs text-gray-400 tracking-widest uppercase">Killiney Shopping Centre</p>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#services" class="text-brand-cyan text-sm font-medium uppercase tracking-wider">Services</a>
+                    <a href="about.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="faq.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">FAQ</a>
+                    <a href="index.html#location" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Location</a>
+                    <a href="index.html#contact" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-semibold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Book Repair</a>
+                </div>
+                <button class="md:hidden text-2xl text-brand-cyan" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#services" class="block px-3 py-2 text-brand-cyan">Services</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">About</a>
+                <a href="faq.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">FAQ</a>
+                <a href="index.html#contact" class="block px-3 py-2 text-brand-cyan font-semibold">Book Repair</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 bg-gradient-to-b from-brand-accent/20 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 mb-4">
+                <a href="index.html" class="text-gray-400 hover:text-brand-cyan text-sm">Home</a>
+                <span class="text-gray-600">/</span>
+                <span class="text-brand-cyan text-sm">AI Solutions</span>
+            </div>
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="w-20 h-20 bg-gradient-to-br from-brand-blue to-brand-cyan rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                    <i class="fas fa-robot text-4xl text-white"></i>
+                </div>
+                <h1 class="text-5xl font-bold mb-6 font-tech">AI <span class="gradient-text">Solutions</span></h1>
+                <p class="text-xl text-gray-400 mb-8">Harness the power of artificial intelligence for your home and business. From smart home automation to AI-powered productivity tools.</p>
+                <a href="index.html#contact" class="inline-block px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-bold text-lg hover:shadow-2xl hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Book a Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800 hover:border-brand-cyan/50 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-home text-brand-cyan text-xl"></i>
+                        <h3 class="text-xl font-bold">Smart Home Setup</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Transform your home with intelligent automation. We install and configure smart lighting, heating, security cameras, doorbells, and voice assistants.</p>
+                    <ul class="space-y-2 text-gray-400 mb-4">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Google Home / Alexa setup</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Smart lighting (Hue, LIFX)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Smart thermostat installation</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Security camera systems</li>
+                    </ul>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-700">
+                        <span class="text-brand-cyan font-bold text-lg">From €99</span>
+                        <span class="text-gray-500 text-sm">Home visit included</span>
+                    </div>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800 hover:border-brand-cyan/50 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-brain text-brand-cyan text-xl"></i>
+                        <h3 class="text-xl font-bold">AI Assistant Configuration</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Get the most out of AI tools like ChatGPT, Claude, and others. We help you set up, customise, and integrate AI assistants into your workflow.</p>
+                    <ul class="space-y-2 text-gray-400 mb-4">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> AI tool selection guidance</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Account setup & configuration</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Workflow integration</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Training & best practices</li>
+                    </ul>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-700">
+                        <span class="text-brand-cyan font-bold text-lg">From €79</span>
+                        <span class="text-gray-500 text-sm">1-2 hour session</span>
+                    </div>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800 hover:border-brand-cyan/50 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-cogs text-brand-cyan text-xl"></i>
+                        <h3 class="text-xl font-bold">Automation Systems</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Automate repetitive tasks in your home or business. From scheduling to smart routines, we set up systems that save you time every day.</p>
+                    <ul class="space-y-2 text-gray-400 mb-4">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Home Assistant / HomeKit</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> IFTTT & Zapier workflows</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Scheduled routines</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Cross-device integration</li>
+                    </ul>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-700">
+                        <span class="text-brand-cyan font-bold text-lg">Custom Quote</span>
+                        <span class="text-gray-500 text-sm">Based on complexity</span>
+                    </div>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800 hover:border-brand-cyan/50 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-chalkboard-teacher text-brand-cyan text-xl"></i>
+                        <h3 class="text-xl font-bold">AI Consultation</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Not sure where to start with AI? Book a one-on-one consultation to explore how AI can benefit your personal or professional life.</p>
+                    <ul class="space-y-2 text-gray-400 mb-4">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Personalised assessment</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Tool recommendations</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Implementation roadmap</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green text-sm"></i> Follow-up support</li>
+                    </ul>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-700">
+                        <span class="text-brand-cyan font-bold text-lg">€59 / hour</span>
+                        <span class="text-gray-500 text-sm">In-store or remote</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-black/30">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6 font-tech">Ready for the <span class="gradient-text">AI Revolution?</span></h2>
+            <p class="text-gray-400 text-lg mb-8">Book a free 15-minute discovery call to see how AI can work for you.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-bold text-lg hover:shadow-2xl hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Book a Consultation</a>
+                <a href="tel:+353123456789" class="px-8 py-4 glass-effect rounded-full text-white font-semibold hover:bg-white/10 transition-all border border-white/20"><i class="fas fa-phone-alt text-brand-cyan mr-2"></i>Call (01) 123 4567</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-microchip text-brand-cyan text-2xl"></i>
+                        <span class="text-2xl font-bold font-tech">Gary's Tech Hub</span>
+                    </div>
+                    <p class="text-gray-500 mb-4 max-w-sm">Professional tech repair and solutions in Killiney Shopping Centre.</p>
+                    <p class="text-sm text-gray-600">&copy; 2026 Gary's Tech Hub. All rights reserved.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Services</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="phone-repairs.html" class="hover:text-brand-cyan transition-colors">Phone Repairs</a></li>
+                        <li><a href="computer-repairs.html" class="hover:text-brand-cyan transition-colors">Computer Repairs</a></li>
+                        <li><a href="broadband.html" class="hover:text-brand-cyan transition-colors">Broadband Setup</a></li>
+                        <li><a href="ai-solutions.html" class="hover:text-brand-cyan transition-colors">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="about.html" class="hover:text-brand-cyan transition-colors">About Us</a></li>
+                        <li><a href="faq.html" class="hover:text-brand-cyan transition-colors">FAQ</a></li>
+                        <li><a href="index.html#location" class="hover:text-brand-cyan transition-colors">Location</a></li>
+                        <li><a href="index.html#contact" class="hover:text-brand-cyan transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+                <p>Killiney Shopping Centre &bull; Unit 12 &bull; Killiney, Co. Dublin</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 ? 'rgba(10, 14, 26, 0.95)' : 'rgba(255, 255, 255, 0.05)';
+        });
+    </script>
+</body>
+</html>

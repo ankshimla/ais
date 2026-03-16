@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Gary's Tech Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] },
+                    colors: { brand: { dark: '#0a0e1a', blue: '#0066cc', cyan: '#00d4ff', green: '#00ff88', accent: '#1e3a8a' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .circuit-bg { background-image: linear-gradient(rgba(0,102,204,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,102,204,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center space-x-3 group cursor-pointer">
+                    <div class="relative w-12 h-12">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan to-brand-blue rounded-lg transform rotate-3 group-hover:rotate-6 transition-transform"></div>
+                        <div class="absolute inset-0 bg-brand-dark rounded-lg flex items-center justify-center border border-brand-cyan/30">
+                            <i class="fas fa-microchip text-brand-cyan text-xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h1>
+                        <p class="text-xs text-gray-400 tracking-widest uppercase">Killiney Shopping Centre</p>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#services" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Services</a>
+                    <a href="about.html" class="text-brand-cyan text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="faq.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">FAQ</a>
+                    <a href="index.html#location" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Location</a>
+                    <a href="index.html#contact" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-semibold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Book Repair</a>
+                </div>
+                <button class="md:hidden text-2xl text-brand-cyan" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#services" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Services</a>
+                <a href="about.html" class="block px-3 py-2 text-brand-cyan">About</a>
+                <a href="faq.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">FAQ</a>
+                <a href="index.html#location" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Location</a>
+                <a href="index.html#contact" class="block px-3 py-2 text-brand-cyan font-semibold">Book Repair</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 font-tech">About <span class="gradient-text">Gary's Tech Hub</span></h1>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">Your trusted local tech repair shop in the heart of Killiney, Dublin. We've been helping our community stay connected since day one.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 font-tech">Our <span class="gradient-text">Story</span></h2>
+                    <div class="space-y-4 text-gray-400 text-lg leading-relaxed">
+                        <p>Gary's Tech Hub was born from a simple idea: everyone deserves access to affordable, high-quality tech repair without the runaround. Located in Killiney Shopping Centre, we're your neighbourhood tech experts.</p>
+                        <p>Our founder, Gary, has been passionate about technology since he built his first computer at age 12. After years of working in the tech industry, he decided to bring professional-grade repair services to the local community.</p>
+                        <p>Today, we service hundreds of devices every month — from cracked phone screens to complex computer diagnostics and broadband installations. We treat every device like it's our own.</p>
+                    </div>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-6 rounded-xl bg-brand-blue/10">
+                            <div class="text-4xl font-bold text-brand-cyan font-tech mb-2">500+</div>
+                            <p class="text-gray-400 text-sm">Devices Repaired Monthly</p>
+                        </div>
+                        <div class="text-center p-6 rounded-xl bg-brand-blue/10">
+                            <div class="text-4xl font-bold text-brand-cyan font-tech mb-2">98%</div>
+                            <p class="text-gray-400 text-sm">Customer Satisfaction</p>
+                        </div>
+                        <div class="text-center p-6 rounded-xl bg-brand-blue/10">
+                            <div class="text-4xl font-bold text-brand-cyan font-tech mb-2">1hr</div>
+                            <p class="text-gray-400 text-sm">Avg. Repair Time</p>
+                        </div>
+                        <div class="text-center p-6 rounded-xl bg-brand-blue/10">
+                            <div class="text-4xl font-bold text-brand-cyan font-tech mb-2">12mo</div>
+                            <p class="text-gray-400 text-sm">Warranty on All Repairs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="py-16 bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 text-center font-tech">Our <span class="gradient-text">Values</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800 hover:border-brand-cyan/50 transition-all">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-blue to-brand-cyan rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-handshake text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Honesty & Transparency</h3>
+                    <p class="text-gray-400">We provide upfront pricing with no hidden fees. If a repair isn't worth the cost, we'll tell you honestly.</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800 hover:border-brand-cyan/50 transition-all">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-blue to-brand-cyan rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-medal text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Quality First</h3>
+                    <p class="text-gray-400">We use only premium replacement parts and back every repair with our 12-month warranty guarantee.</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800 hover:border-brand-cyan/50 transition-all">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-blue to-brand-cyan rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Community Focus</h3>
+                    <p class="text-gray-400">We're proud to serve Killiney and the surrounding areas. Your satisfaction is our best advertisement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 text-center font-tech">Meet the <span class="gradient-text">Team</span></h2>
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="text-center glass-effect rounded-2xl p-8 border border-gray-800">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                        <i class="fas fa-user text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Gary</h3>
+                    <p class="text-brand-cyan text-sm mb-3">Founder & Lead Technician</p>
+                    <p class="text-gray-400 text-sm">15+ years in tech repair. Apple & Samsung certified. Passionate about solving complex hardware issues.</p>
+                </div>
+                <div class="text-center glass-effect rounded-2xl p-8 border border-gray-800">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                        <i class="fas fa-user text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Sarah</h3>
+                    <p class="text-brand-cyan text-sm mb-3">Computer Specialist</p>
+                    <p class="text-gray-400 text-sm">Expert in data recovery, virus removal, and hardware upgrades. Makes your old PC feel brand new.</p>
+                </div>
+                <div class="text-center glass-effect rounded-2xl p-8 border border-gray-800">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                        <i class="fas fa-user text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Mark</h3>
+                    <p class="text-brand-cyan text-sm mb-3">Network & AI Specialist</p>
+                    <p class="text-gray-400 text-sm">Broadband troubleshooting wizard. Smart home and AI automation expert for residential and small business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 text-center font-tech">What Our <span class="gradient-text">Customers Say</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 mb-4">"Cracked my iPhone screen on a Saturday morning. Walked in, and Gary had it fixed in 45 minutes. Brilliant service and very reasonable price!"</p>
+                    <p class="font-bold text-sm">— Aoife M., Killiney</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 mb-4">"They recovered photos from my laptop that I thought were gone forever. I can't thank them enough. Absolutely top-notch service."</p>
+                    <p class="font-bold text-sm">— Declan O'B., Dalkey</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 mb-4">"Set up our entire home mesh WiFi system. No more dead spots! Mark really knows his stuff. Highly recommend for broadband issues."</p>
+                    <p class="font-bold text-sm">— Ciara K., Shankill</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6 font-tech">Ready to Get <span class="gradient-text">Started?</span></h2>
+            <p class="text-gray-400 text-lg mb-8">Drop in to Killiney Shopping Centre or book your repair online.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-bold text-lg hover:shadow-2xl hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Book a Repair</a>
+                <a href="tel:+353123456789" class="px-8 py-4 glass-effect rounded-full text-white font-semibold hover:bg-white/10 transition-all border border-white/20"><i class="fas fa-phone-alt text-brand-cyan mr-2"></i>Call (01) 123 4567</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-microchip text-brand-cyan text-2xl"></i>
+                        <span class="text-2xl font-bold font-tech">Gary's Tech Hub</span>
+                    </div>
+                    <p class="text-gray-500 mb-4 max-w-sm">Professional tech repair and solutions in Killiney Shopping Centre. Fast, reliable, and guaranteed service.</p>
+                    <p class="text-sm text-gray-600">&copy; 2026 Gary's Tech Hub. All rights reserved.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Services</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="phone-repairs.html" class="hover:text-brand-cyan transition-colors">Phone Repairs</a></li>
+                        <li><a href="computer-repairs.html" class="hover:text-brand-cyan transition-colors">Computer Repairs</a></li>
+                        <li><a href="broadband.html" class="hover:text-brand-cyan transition-colors">Broadband Setup</a></li>
+                        <li><a href="ai-solutions.html" class="hover:text-brand-cyan transition-colors">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="about.html" class="hover:text-brand-cyan transition-colors">About Us</a></li>
+                        <li><a href="faq.html" class="hover:text-brand-cyan transition-colors">FAQ</a></li>
+                        <li><a href="index.html#location" class="hover:text-brand-cyan transition-colors">Location</a></li>
+                        <li><a href="index.html#contact" class="hover:text-brand-cyan transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+                <p>Killiney Shopping Centre &bull; Unit 12 &bull; Killiney, Co. Dublin</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 ? 'rgba(10, 14, 26, 0.95)' : 'rgba(255, 255, 255, 0.05)';
+        });
+    </script>
+</body>
+</html>
