@@ -39,11 +39,11 @@
         },
         emergency: {
             keywords: ['emergency', 'urgent', 'asap', 'rush', 'express', 'fast', 'quick', 'today', 'now'],
-            response: "⚡ **Emergency Express Repair:**\n\nNeed it fixed NOW? Our express service gets your device back within 1 hour!\n\n• Available for most phone and tablet repairs\n• +€20 added to standard repair price\n• Walk in or call ahead: **(01) 123 4567**\n\nDon't wait — come straight to Unit 12, Killiney Shopping Centre!"
+            response: "⚡ **Emergency Express Repair:**\n\nNeed it fixed NOW? Our express service gets your device back within 1 hour!\n\n• Available for most phone and tablet repairs\n• +€20 added to standard repair price\n• Walk in or call ahead: **01 588 1787**\n\nDon't wait — come straight to Unit 12, Killiney Shopping Centre!"
         },
         contact: {
             keywords: ['contact', 'call', 'phone number', 'email', 'whatsapp', 'book', 'appointment'],
-            response: "📞 **Contact Us:**\n\n• Phone: **(01) 123 4567**\n• WhatsApp: [Message us](https://wa.me/353123456789)\n• Email: info@garystechhub.ie\n• In person: Unit 12, Killiney Shopping Centre\n\nOr [fill out our contact form](contact.html) and we'll get back within 30 minutes!"
+            response: "📞 **Contact Us:**\n\n• Phone: **01 588 1787**\n• WhatsApp: [Message us](https://wa.me/353876458519)\n• Email: info@garystechhub.ie\n• In person: Unit 12, Killiney Shopping Centre\n\nOr [fill out our contact form](contact.html) and we'll get back within 30 minutes!"
         },
         greeting: {
             keywords: ['hello', 'hi', 'hey', 'howdy', 'good morning', 'good afternoon', 'good evening', 'sup'],
@@ -51,11 +51,11 @@
         },
         thanks: {
             keywords: ['thank', 'thanks', 'cheers', 'appreciate', 'great', 'perfect'],
-            response: "You're welcome! 😊 Is there anything else I can help you with? If you're ready to book, visit our [Contact page](contact.html) or call us at **(01) 123 4567**."
+            response: "You're welcome! 😊 Is there anything else I can help you with? If you're ready to book, visit our [Contact page](contact.html) or call us at **01 588 1787**."
         }
     };
 
-    const DEFAULT_RESPONSE = "I'm not sure about that, but I'd love to help! You can:\n\n• Ask about our **services** and **pricing**\n• Check our **opening hours**\n• Get **directions** to our shop\n• Learn about our **warranty**\n\nOr speak directly to our team:\n📞 **(01) 123 4567**\n💬 [WhatsApp](https://wa.me/353123456789)";
+    const DEFAULT_RESPONSE = "I'm not sure about that, but I'd love to help! You can:\n\n• Ask about our **services** and **pricing**\n• Check our **opening hours**\n• Get **directions** to our shop\n• Learn about our **warranty**\n\nOr speak directly to our team:\n📞 **01 588 1787**\n💬 [WhatsApp](https://wa.me/353876458519)";
 
     function findBestMatch(input) {
         const lower = input.toLowerCase();
