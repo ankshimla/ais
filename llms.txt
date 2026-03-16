@@ -1,0 +1,54 @@
+# Gary's Tech Hub
+
+> Phone repairs, computer repairs, broadband setup, AI solutions, and tech accessories in Killiney Shopping Centre, Dublin, Ireland.
+
+## About
+
+Gary's Tech Hub is a professional tech repair and solutions shop located in Unit 12, Killiney Shopping Centre, Killiney, Co. Dublin, A96 DP22, Ireland. We offer same-day repairs for phones and computers, broadband/WiFi setup, AI solutions for home and business, and a wide range of tech accessories.
+
+## Contact
+
+- Phone: 01 588 1787
+- Email: info@garystechhub.ie
+- Address: Unit 12, Killiney Shopping Centre, Killiney, Co. Dublin, A96 DP22
+- Opening Hours: Monday to Saturday, 9am to 6pm
+
+## Services
+
+### Phone Repairs
+Expert repairs for iPhone, Samsung, Google, Huawei, OnePlus and more. Services include screen replacements, battery swaps, charging port repairs, speaker/microphone fixes, water damage treatment, and software troubleshooting. Most repairs completed same-day while you wait.
+
+### Computer Repairs
+Laptop and desktop repairs for Mac, Windows, and Linux. Services include hardware upgrades (SSD, RAM), virus/malware removal, data recovery, operating system reinstalls, overheating fixes, and general troubleshooting.
+
+### Broadband & WiFi Setup
+Home and business network solutions. Services include broadband setup, mesh WiFi installation, router configuration, speed optimisation, network troubleshooting, and dead zone elimination. Free diagnostics available.
+
+### AI Solutions
+Smart home setup (Google Home, Alexa, smart lighting, thermostats, security cameras), AI productivity tools for business, and automation consulting.
+
+## FixHub Community
+
+FixHub is our IT problem-solving community platform. Users can post tech problems, get instant AI-powered solutions from FixBot, discuss with other community members, and escalate to a real human from Gary's Tech Hub for hands-on help.
+
+## Social Media
+
+- Facebook: https://www.facebook.com/garystechhub
+- Instagram: https://www.instagram.com/garystechhub
+- TikTok: https://www.tiktok.com/@garystechhub
+- YouTube: https://www.youtube.com/@garystechhub
+- LinkedIn: https://www.linkedin.com/company/garystechhub
+- X (Twitter): https://x.com/garystechhub
+
+## Website
+
+- Homepage: https://garystechhub.ie
+- Phone Repairs: https://garystechhub.ie/phone-repairs.html
+- Computer Repairs: https://garystechhub.ie/computer-repairs.html
+- Broadband Setup: https://garystechhub.ie/broadband.html
+- AI Solutions: https://garystechhub.ie/ai-solutions.html
+- Pricing: https://garystechhub.ie/pricing.html
+- Blog: https://garystechhub.ie/blog.html
+- FAQ: https://garystechhub.ie/faq.html
+- Contact: https://garystechhub.ie/contact.html
+- FixHub Community: https://garystechhub.ie/fixhub.html

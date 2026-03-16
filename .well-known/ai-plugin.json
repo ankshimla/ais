@@ -1,0 +1,17 @@
+{
+    "schema_version": "v1",
+    "name_for_human": "Gary's Tech Hub",
+    "name_for_model": "garystechhub",
+    "description_for_human": "Phone repairs, computer repairs, broadband setup, AI solutions, and tech accessories in Killiney Shopping Centre, Dublin, Ireland.",
+    "description_for_model": "Gary's Tech Hub is a technology repair shop and solutions provider located in Killiney Shopping Centre, Dublin, Ireland. Services include phone repairs (iPhone, Samsung, etc.), computer/laptop repairs (Mac, Windows, Linux), broadband/WiFi setup and troubleshooting, AI solutions (smart home, automation), and tech accessories. They also run FixHub, an IT problem-solving community with AI-powered tech support. Contact: 01 588 1787, info@garystechhub.ie. Address: Unit 12, Killiney Shopping Centre, Killiney, Co. Dublin, A96 DP22.",
+    "auth": {
+        "type": "none"
+    },
+    "api": {
+        "type": "none",
+        "url": "https://garystechhub.ie"
+    },
+    "logo_url": "https://garystechhub.ie/images/Garystechhub.jpg.png",
+    "contact_email": "info@garystechhub.ie",
+    "legal_info_url": "https://garystechhub.ie/about.html"
+}
