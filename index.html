@@ -19,73 +19,9 @@
     <meta name="twitter:description" content="Phone repairs, computer repairs, broadband setup & AI solutions in Killiney Shopping Centre.">
     <meta name="geo.region" content="IE-D">
     <meta name="geo.placename" content="Killiney, Dublin">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="dist/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="dist/styles.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        tech: ['Orbitron', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0a0e1a',
-                            blue: '#0066cc',
-                            cyan: '#00d4ff',
-                            green: '#00ff88',
-                            accent: '#1e3a8a'
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'glow': 'glow 2s ease-in-out infinite alternate',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
-                        },
-                        glow: {
-                            'from': { boxShadow: '0 0 10px #0066cc, 0 0 20px #0066cc' },
-                            'to': { boxShadow: '0 0 20px #00d4ff, 0 0 30px #00d4ff' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .circuit-bg {
-            background-image:
-                linear-gradient(rgba(0, 102, 204, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 102, 204, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-        }
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.3);
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, #0a0e1a 0%, #1e3a8a 50%, #0a0e1a 100%);
-        }
-        .scramble-text {
-            font-family: 'Orbitron', monospace;
-        }
-    </style>
 </head>
 <body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
     <!-- Navigation -->
@@ -590,7 +526,6 @@
             </div>
         </div>
     </div>
-    <script>
         // Text Scramble Effect
         class TextScramble {
             constructor(el) {

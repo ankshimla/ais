@@ -17,29 +17,9 @@
     <meta name="twitter:site" content="@garystechhub">
     <meta name="twitter:title" content="5 Signs Your iPhone Battery Needs Replacing">
     <meta name="twitter:description" content="Learn when it's time for a battery swap. Expert advice from Gary's Tech Hub.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="dist/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="dist/styles.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] },
-                    colors: { brand: { dark: '#0a0e1a', blue: '#0066cc', cyan: '#00d4ff', green: '#00ff88', accent: '#1e3a8a' } }
-                }
-            }
-        }
-    </script>
-    <style>
-        .glass-effect { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
-        .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .circuit-bg { background-image: linear-gradient(rgba(0,102,204,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,102,204,0.03) 1px, transparent 1px); background-size: 50px 50px; }
-        .prose h2 { color: #00d4ff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; }
-        .prose p { color: #9ca3af; line-height: 1.8; margin-bottom: 1rem; }
-        .prose ul { list-style: none; padding: 0; margin-bottom: 1.5rem; }
-        .prose ul li { color: #9ca3af; padding: 0.5rem 0; padding-left: 1.5rem; position: relative; }
-        .prose ul li::before { content: '✓'; color: #00ff88; position: absolute; left: 0; font-weight: bold; }
-    </style>
 </head>
 <body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
     <!-- Navigation -->
@@ -247,7 +227,6 @@
         </div>
     </footer>
 
-    <script>
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('navbar');
             navbar.style.background = window.scrollY > 50 ? 'rgba(10, 14, 26, 0.95)' : 'rgba(255, 255, 255, 0.05)';

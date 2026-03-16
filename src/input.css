@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Shared custom classes */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.circuit-bg {
+  background-image: linear-gradient(rgba(0, 102, 204, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 204, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Blog card hover */
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 102, 204, 0.2);
+}
+
+/* Blog prose styles */
+.prose h2 {
+  color: #00d4ff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.prose p {
+  color: #9ca3af;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.prose ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.prose ul li {
+  color: #9ca3af;
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.prose ul li::before {
+  content: '\2713';
+  color: #00ff88;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* FixHub styles */
+.post-card:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.fixhub-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fixhub-logo-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fixhub-logo-icon svg {
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.3));
+}
+
+.fixhub-logo-text {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.fixhub-logo-text .fix {
+  color: #ffffff;
+}
+
+.fixhub-logo-text .hub {
+  background: linear-gradient(135deg, #00d4ff, #0066cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.category-pill.active {
+  background: linear-gradient(135deg, #0066cc, #00d4ff);
+  color: white;
+}
+
+.typing-dot {
+  animation: typingBounce 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-8px);
+  }
+}
+
+#aiChat::-webkit-scrollbar,
+#postsFeed::-webkit-scrollbar {
+  width: 6px;
+}
+
+#aiChat::-webkit-scrollbar-track,
+#postsFeed::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#aiChat::-webkit-scrollbar-thumb,
+#postsFeed::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
