@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixHub | IT Problem-Solving Community by Gary's Tech Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0a0e1a',
+                            blue: '#0066cc',
+                            cyan: '#00d4ff',
+                            green: '#00ff88',
+                            accent: '#1e3a8a'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            'from': { boxShadow: '0 0 10px #0066cc, 0 0 20px #0066cc' },
+                            'to': { boxShadow: '0 0 20px #00d4ff, 0 0 30px #00d4ff' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .circuit-bg {
+            background-image:
+                linear-gradient(rgba(0, 102, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 204, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .post-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+        .category-pill.active {
+            background: linear-gradient(135deg, #0066cc, #00d4ff);
+            color: white;
+        }
+        .typing-dot {
+            animation: typingBounce 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+        #aiChat::-webkit-scrollbar,
+        #postsFeed::-webkit-scrollbar { width: 6px; }
+        #aiChat::-webkit-scrollbar-track,
+        #postsFeed::-webkit-scrollbar-track { background: transparent; }
+        #aiChat::-webkit-scrollbar-thumb,
+        #postsFeed::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center space-x-3 group cursor-pointer">
+                    <img src="images/Garystechhub.jpg.png" alt="Gary's Tech Hub Logo" class="h-12 w-12 rounded-lg object-cover flex-shrink-0">
+                    <div>
+                        <h1 class="text-2xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h1>
+                        <p class="text-xs text-gray-400 tracking-widest uppercase">Killiney Shopping Centre</p>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Home</a>
+                    <a href="about.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="blog.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Blog</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Pricing</a>
+                    <a href="faq.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">FAQ</a>
+                    <a href="fixhub.html" class="text-brand-cyan text-sm font-medium uppercase tracking-wider">FixHub</a>
+                    <a href="contact.html" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-semibold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">
+                        Book Repair
+                    </a>
+                </div>
+                <button class="md:hidden text-2xl text-brand-cyan" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-dark/95 border-t border-gray-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html" class="block text-gray-300 hover:text-brand-cyan transition-colors py-2">Home</a>
+                <a href="about.html" class="block text-gray-300 hover:text-brand-cyan transition-colors py-2">About</a>
+                <a href="blog.html" class="block text-gray-300 hover:text-brand-cyan transition-colors py-2">Blog</a>
+                <a href="pricing.html" class="block text-gray-300 hover:text-brand-cyan transition-colors py-2">Pricing</a>
+                <a href="faq.html" class="block text-gray-300 hover:text-brand-cyan transition-colors py-2">FAQ</a>
+                <a href="fixhub.html" class="block text-brand-cyan font-semibold py-2">FixHub Community</a>
+                <a href="contact.html" class="block px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white text-center font-semibold">Book Repair</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Gate (shown when not logged in) -->
+    <div id="authGate" class="min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="max-w-5xl w-full grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left: Branding -->
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center gap-3 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                        <i class="fas fa-wrench text-3xl text-white"></i>
+                    </div>
+                    <h2 class="text-5xl font-bold font-tech">Fix<span class="text-brand-cyan">Hub</span></h2>
+                </div>
+                <p class="text-xl text-gray-300 mb-4">The IT Problem-Solving Community</p>
+                <p class="text-gray-500 mb-8 max-w-md">Post your tech problems, get AI-powered solutions instantly, connect with others, and talk to a real human from Gary's Tech Hub when you need hands-on help.</p>
+                <div class="flex flex-wrap gap-4 justify-center lg:justify-start text-sm text-gray-400">
+                    <span class="flex items-center gap-2"><i class="fas fa-robot text-brand-cyan"></i> AI Solutions</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-users text-brand-green"></i> Community Help</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-headset text-yellow-400"></i> Human Support</span>
+                </div>
+            </div>
+
+            <!-- Right: Auth Forms -->
+            <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <h3 class="text-2xl font-bold mb-6">Welcome Back</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Email</label>
+                            <input type="email" id="loginEmail" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700 focus:border-brand-cyan focus:outline-none transition-colors text-white" placeholder="you@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Password</label>
+                            <input type="password" id="loginPassword" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700 focus:border-brand-cyan focus:outline-none transition-colors text-white" placeholder="Your password">
+                        </div>
+                        <button onclick="handleLogin()" class="w-full py-3 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-xl font-semibold hover:shadow-lg hover:shadow-brand-cyan/30 transition-all">
+                            Log In
+                        </button>
+                        <p class="text-center text-gray-500 text-sm">
+                            Don't have an account? <button onclick="showSignup()" class="text-brand-cyan hover:underline">Sign up free</button>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signupForm" class="hidden">
+                    <h3 class="text-2xl font-bold mb-6">Join FixHub</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Display Name</label>
+                            <input type="text" id="signupName" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700 focus:border-brand-cyan focus:outline-none transition-colors text-white" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Email</label>
+                            <input type="email" id="signupEmail" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700 focus:border-brand-cyan focus:outline-none transition-colors text-white" placeholder="you@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Password</label>
+                            <input type="password" id="signupPassword" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700 focus:border-brand-cyan focus:outline-none transition-colors text-white" placeholder="Create a password (min 6 chars)">
+                        </div>
+                        <button onclick="handleSignup()" class="w-full py-3 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-xl font-semibold hover:shadow-lg hover:shadow-brand-cyan/30 transition-all">
+                            Create Account
+                        </button>
+                        <p class="text-center text-gray-500 text-sm">
+                            Already have an account? <button onclick="showLogin()" class="text-brand-cyan hover:underline">Log in</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Platform (hidden until logged in) -->
+    <div id="platform" class="hidden pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Top Bar: Welcome + Stats -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                            <i class="fas fa-wrench text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold font-tech">Fix<span class="text-brand-cyan">Hub</span></h2>
+                            <p class="text-sm text-gray-400">Welcome, <span id="userName" class="text-brand-cyan"></span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="openAIAssistant()" class="px-4 py-2 rounded-xl glass-effect border border-brand-cyan/30 hover:bg-brand-cyan/10 transition-colors text-sm flex items-center gap-2">
+                        <i class="fas fa-robot text-brand-cyan"></i> AI Assistant
+                    </button>
+                    <button onclick="openHumanSupport()" class="px-4 py-2 rounded-xl glass-effect border border-yellow-500/30 hover:bg-yellow-500/10 transition-colors text-sm flex items-center gap-2">
+                        <i class="fas fa-headset text-yellow-400"></i> Talk to a Human
+                    </button>
+                    <button onclick="handleLogout()" class="px-4 py-2 rounded-xl glass-effect border border-gray-700 hover:bg-gray-800 transition-colors text-sm text-gray-400">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Layout: Sidebar + Feed + AI Panel -->
+            <div class="grid lg:grid-cols-12 gap-6">
+
+                <!-- Left Sidebar: Categories & Stats -->
+                <aside class="lg:col-span-3">
+                    <div class="glass-effect rounded-2xl p-6 border border-gray-800 mb-6 sticky top-28">
+                        <h3 class="font-bold text-sm uppercase tracking-wider text-gray-400 mb-4">Categories</h3>
+                        <div class="space-y-2" id="categoryList">
+                            <button onclick="filterCategory('all')" class="category-pill active w-full text-left px-4 py-2 rounded-xl text-sm transition-all hover:bg-gray-800 flex items-center justify-between">
+                                <span><i class="fas fa-globe mr-2"></i>All Problems</span>
+                                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full" id="countAll">0</span>
+                            </button>
+                            <button onclick="filterCategory('phone')" class="category-pill w-full text-left px-4 py-2 rounded-xl text-sm text-gray-400 transition-all hover:bg-gray-800 flex items-center justify-between">
+                                <span><i class="fas fa-mobile-alt mr-2"></i>Phone Issues</span>
+                                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full" id="countPhone">0</span>
+                            </button>
+                            <button onclick="filterCategory('computer')" class="category-pill w-full text-left px-4 py-2 rounded-xl text-sm text-gray-400 transition-all hover:bg-gray-800 flex items-center justify-between">
+                                <span><i class="fas fa-laptop mr-2"></i>Computer Issues</span>
+                                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full" id="countComputer">0</span>
+                            </button>
+                            <button onclick="filterCategory('network')" class="category-pill w-full text-left px-4 py-2 rounded-xl text-sm text-gray-400 transition-all hover:bg-gray-800 flex items-center justify-between">
+                                <span><i class="fas fa-wifi mr-2"></i>Network / WiFi</span>
+                                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full" id="countNetwork">0</span>
+                            </button>
+                            <button onclick="filterCategory('software')" class="category-pill w-full text-left px-4 py-2 rounded-xl text-sm text-gray-400 transition-all hover:bg-gray-800 flex items-center justify-between">
+                                <span><i class="fas fa-code mr-2"></i>Software / Apps</span>
+                                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full" id="countSoftware">0</span>
+                            </button>
+                            <button onclick="filterCategory('security')" class="category-pill w-full text-left px-4 py-2 rounded-xl text-sm text-gray-400 transition-all hover:bg-gray-800 flex items-center justify-between">
+                                <span><i class="fas fa-shield-alt mr-2"></i>Security / Virus</span>
+                                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full" id="countSecurity">0</span>
+                            </button>
+                            <button onclick="filterCategory('other')" class="category-pill w-full text-left px-4 py-2 rounded-xl text-sm text-gray-400 transition-all hover:bg-gray-800 flex items-center justify-between">
+                                <span><i class="fas fa-question-circle mr-2"></i>Other</span>
+                                <span class="text-xs bg-gray-700 px-2 py-0.5 rounded-full" id="countOther">0</span>
+                            </button>
+                        </div>
+
+                        <hr class="border-gray-800 my-6">
+
+                        <h3 class="font-bold text-sm uppercase tracking-wider text-gray-400 mb-4">Community Stats</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-gray-500">Total Posts</span><span class="font-bold text-brand-cyan" id="statPosts">0</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Solutions Given</span><span class="font-bold text-brand-green" id="statSolutions">0</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Members</span><span class="font-bold text-yellow-400" id="statMembers">0</span></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Feed -->
+                <main class="lg:col-span-6">
+                    <!-- New Post -->
+                    <div class="glass-effect rounded-2xl p-6 border border-gray-800 mb-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center flex-shrink-0 text-sm font-bold" id="userAvatar"></div>
+                            <div class="flex-1">
+                                <textarea id="newPostText" rows="3" class="w-full bg-gray-900/50 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-brand-cyan focus:outline-none resize-none transition-colors" placeholder="Describe your IT problem..."></textarea>
+                                <div class="flex items-center justify-between mt-3">
+                                    <select id="newPostCategory" class="bg-gray-900/50 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 focus:border-brand-cyan focus:outline-none">
+                                        <option value="phone">Phone Issue</option>
+                                        <option value="computer">Computer Issue</option>
+                                        <option value="network">Network / WiFi</option>
+                                        <option value="software">Software / Apps</option>
+                                        <option value="security">Security / Virus</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <button onclick="createPost()" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-xl font-semibold text-sm hover:shadow-lg hover:shadow-brand-cyan/30 transition-all">
+                                        <i class="fas fa-paper-plane mr-1"></i> Post Problem
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sort / Filter Bar -->
+                    <div class="flex items-center justify-between mb-4 text-sm text-gray-400">
+                        <span id="feedLabel">All Problems</span>
+                        <div class="flex gap-2">
+                            <button onclick="sortPosts('newest')" id="sortNewest" class="px-3 py-1 rounded-lg bg-brand-blue/20 text-brand-cyan text-xs">Newest</button>
+                            <button onclick="sortPosts('popular')" id="sortPopular" class="px-3 py-1 rounded-lg hover:bg-gray-800 text-xs transition-colors">Most Liked</button>
+                        </div>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div id="postsFeed" class="space-y-4 max-h-[calc(100vh-300px)] overflow-y-auto pr-1">
+                        <!-- Posts rendered by JS -->
+                    </div>
+
+                    <div id="emptyFeed" class="hidden text-center py-16 text-gray-500">
+                        <i class="fas fa-inbox text-4xl mb-4 block"></i>
+                        <p class="text-lg">No problems posted yet</p>
+                        <p class="text-sm">Be the first to share your IT issue!</p>
+                    </div>
+                </main>
+
+                <!-- Right Sidebar: AI Assistant & Human Support -->
+                <aside class="lg:col-span-3">
+                    <!-- AI Assistant Panel -->
+                    <div class="glass-effect rounded-2xl border border-gray-800 mb-6 sticky top-28 flex flex-col" style="max-height: calc(100vh - 140px);">
+                        <div class="p-4 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                                    <i class="fas fa-robot text-sm"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm">FixBot AI</h3>
+                                    <p class="text-xs text-brand-green"><i class="fas fa-circle text-[8px] mr-1"></i>Online</p>
+                                </div>
+                            </div>
+                            <button onclick="clearAIChat()" class="text-gray-500 hover:text-white text-xs"><i class="fas fa-trash"></i></button>
+                        </div>
+
+                        <div id="aiChat" class="flex-1 overflow-y-auto p-4 space-y-3 min-h-[200px]">
+                            <div class="flex gap-2">
+                                <div class="w-7 h-7 rounded-full bg-brand-blue/30 flex items-center justify-center flex-shrink-0 text-xs"><i class="fas fa-robot"></i></div>
+                                <div class="bg-gray-800/50 rounded-xl rounded-tl-none px-3 py-2 text-sm text-gray-300 max-w-[85%]">
+                                    Hi! I'm <strong>FixBot</strong>, your AI tech assistant. Describe any IT problem and I'll help you solve it. If I can't fix it, I'll connect you with a human from Gary's Tech Hub.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 border-t border-gray-800 flex-shrink-0">
+                            <div class="flex gap-2">
+                                <input type="text" id="aiInput" class="flex-1 bg-gray-900/50 border border-gray-700 rounded-xl px-3 py-2 text-sm text-white focus:border-brand-cyan focus:outline-none" placeholder="Ask about any IT problem..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+                                <button onclick="sendAIMessage()" class="px-3 py-2 bg-brand-blue rounded-xl hover:bg-brand-blue/80 transition-colors">
+                                    <i class="fas fa-paper-plane text-sm"></i>
+                                </button>
+                            </div>
+                            <button onclick="openHumanSupport()" class="w-full mt-2 py-2 rounded-xl border border-yellow-500/30 text-yellow-400 text-xs hover:bg-yellow-500/10 transition-colors flex items-center justify-center gap-2">
+                                <i class="fas fa-headset"></i> Need a human? Talk to Gary's Tech Hub
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Human Support Modal -->
+    <div id="humanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="glass-effect rounded-2xl p-8 max-w-lg mx-4 border border-yellow-500/30 transform scale-95 opacity-0 transition-all duration-300" id="humanModalContent">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-500/20 flex items-center justify-center">
+                    <i class="fas fa-headset text-3xl text-yellow-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold">Talk to a Human</h3>
+                <p class="text-gray-400 mt-2">Connect with Gary's Tech Hub team for hands-on help</p>
+            </div>
+            <div class="space-y-4">
+                <a href="tel:+35315881787" class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center"><i class="fas fa-phone text-green-400 text-lg"></i></div>
+                    <div>
+                        <p class="font-semibold group-hover:text-brand-cyan transition-colors">Call Us</p>
+                        <p class="text-sm text-gray-400">01 588 1787 — Mon-Sat 9am-6pm</p>
+                    </div>
+                </a>
+                <a href="https://wa.me/353858585123" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center"><i class="fab fa-whatsapp text-green-400 text-xl"></i></div>
+                    <div>
+                        <p class="font-semibold group-hover:text-brand-cyan transition-colors">WhatsApp</p>
+                        <p class="text-sm text-gray-400">Message us anytime on WhatsApp</p>
+                    </div>
+                </a>
+                <a href="contact.html" class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-brand-cyan/20 flex items-center justify-center"><i class="fas fa-calendar text-brand-cyan text-lg"></i></div>
+                    <div>
+                        <p class="font-semibold group-hover:text-brand-cyan transition-colors">Book a Repair</p>
+                        <p class="text-sm text-gray-400">Schedule a drop-in at Killiney Shopping Centre</p>
+                    </div>
+                </a>
+                <a href="mailto:info@garystechhub.ie" class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><i class="fas fa-envelope text-blue-400 text-lg"></i></div>
+                    <div>
+                        <p class="font-semibold group-hover:text-brand-cyan transition-colors">Email Us</p>
+                        <p class="text-sm text-gray-400">info@garystechhub.ie — We reply within 24hrs</p>
+                    </div>
+                </a>
+            </div>
+            <button onclick="closeHumanModal()" class="w-full mt-6 py-3 rounded-xl border border-gray-700 text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="glass-effect rounded-2xl p-6 max-w-2xl w-full mx-4 my-8 border border-gray-800 transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto" id="postModalContent">
+            <!-- Filled by JS -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="siteFooter" class="hidden bg-black border-t border-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="images/Garystechhub.jpg.png" alt="Gary's Tech Hub Logo" class="h-10 w-10 rounded object-cover flex-shrink-0">
+                        <span class="text-2xl font-bold font-tech">Gary's Tech Hub</span>
+                    </div>
+                    <p class="text-gray-500 mb-4 max-w-sm">FixHub — the IT problem-solving community by Gary's Tech Hub. Post problems, get AI solutions, and connect with real humans.</p>
+                    <p class="text-sm text-gray-600">&copy; 2026 Gary's Tech Hub. All rights reserved.</p>
+                    <div class="flex gap-3 mt-4">
+                        <a href="https://www.facebook.com/garystechhub" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition-colors text-sm" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/garystechhub" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 transition-colors text-sm" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@garystechhub" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition-colors text-sm" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/@garystechhub" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition-colors text-sm" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.linkedin.com/company/garystechhub" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-700 transition-colors text-sm" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/garystechhub" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-sky-500 transition-colors text-sm" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Services</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="phone-repairs.html" class="hover:text-brand-cyan transition-colors">Phone Repairs</a></li>
+                        <li><a href="computer-repairs.html" class="hover:text-brand-cyan transition-colors">Computer Repairs</a></li>
+                        <li><a href="broadband.html" class="hover:text-brand-cyan transition-colors">Broadband Setup</a></li>
+                        <li><a href="ai-solutions.html" class="hover:text-brand-cyan transition-colors">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="about.html" class="hover:text-brand-cyan transition-colors">About Us</a></li>
+                        <li><a href="blog.html" class="hover:text-brand-cyan transition-colors">Blog</a></li>
+                        <li><a href="faq.html" class="hover:text-brand-cyan transition-colors">FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-cyan transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+                <p>Killiney Shopping Centre &bull; Unit 12 &bull; Killiney, Co. Dublin, A96 DP22</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="fixhub.js"></script>
+</body>
+</html>
