@@ -93,6 +93,7 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#services" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Services</a>
                     <a href="about.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Pricing</a>
                     <a href="faq.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">FAQ</a>
                     <a href="#location" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Location</a>
                     <a href="#contact" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-semibold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">
@@ -110,6 +111,7 @@
             <div class="px-4 pt-2 pb-6 space-y-2">
                 <a href="#services" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Services</a>
                 <a href="about.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">About</a>
+                <a href="pricing.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Pricing</a>
                 <a href="faq.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">FAQ</a>
                 <a href="#location" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Location</a>
                 <a href="#contact" class="block px-3 py-2 text-brand-cyan font-semibold">Book Repair</a>
@@ -332,19 +334,13 @@
                 <div class="relative">
                     <div class="absolute -inset-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-3xl opacity-20 blur-xl"></div>
                     <div class="relative glass-effect rounded-2xl overflow-hidden border border-gray-700">
-                        <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/e1591bb18f6c94374f5f8c0eb87f5c93a82a3b68.jpg" alt="Killiney Shopping Centre" class="w-full h-64 object-cover opacity-80 hover:opacity-100 transition-opacity">
-                        <div class="p-6">
+                        <div class="p-4">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="text-sm text-gray-400">Killiney Shopping Centre</span>
                                 <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold">Open Now</span>
                             </div>
-                            <div class="h-48 bg-gray-800 rounded-lg flex items-center justify-center relative overflow-hidden">
-                                <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 19px, #00d4ff 20px), repeating-linear-gradient(90deg, transparent, transparent 19px, #00d4ff 20px);"></div>
-                                <div class="text-center z-10">
-                                    <i class="fas fa-map-marked-alt text-4xl text-brand-cyan mb-2"></i>
-                                    <p class="text-gray-400 text-sm">Interactive Map Loading...</p>
-                                    <button class="mt-2 text-brand-cyan text-sm hover:underline">View on Google Maps</button>
-                                </div>
+                            <div class="rounded-lg overflow-hidden">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2385.8!2d-6.1063!3d53.2625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sKilliney+Shopping+Centre!5e0!3m2!1sen!2sie" width="100%" height="300" style="border:0; border-radius: 0.5rem;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                             </div>
                         </div>
                     </div>
@@ -647,5 +643,11 @@
             observer.observe(el);
         });
     </script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/353123456789?text=Hi%20Gary's%20Tech%20Hub!%20I'd%20like%20to%20enquire%20about%20a%20repair." target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 hover:scale-110 transition-all group" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+        <span class="absolute right-16 bg-white text-gray-800 px-3 py-1 rounded-lg text-sm font-semibold shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Chat with us!</span>
+    </a>
 </body>
 </html>
