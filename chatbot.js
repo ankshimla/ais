@@ -31,7 +31,7 @@
         },
         location: {
             keywords: ['where', 'location', 'address', 'find', 'directions', 'parking', 'killiney'],
-            response: "📍 **Our Location:**\n\nUnit 12, Killiney Shopping Centre\nKilliney, Co. Dublin, A96 X235\n\n🅿️ Free parking available at the shopping centre\n\n[Get Directions on Google Maps](https://maps.google.com/?q=Killiney+Shopping+Centre)"
+            response: "📍 **Our Location:**\n\nUnit 12, Killiney Shopping Centre\nKilliney, Co. Dublin, A96 DP22\n\n🅿️ Free parking available at the shopping centre\n\n[Get Directions on Google Maps](https://maps.google.com/?q=Killiney+Shopping+Centre)"
         },
         warranty: {
             keywords: ['warranty', 'guarantee', 'break again', 'come back', 'faulty'],
