@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Signs Your iPhone Battery Needs Replacing | Gary's Tech Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] },
+                    colors: { brand: { dark: '#0a0e1a', blue: '#0066cc', cyan: '#00d4ff', green: '#00ff88', accent: '#1e3a8a' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .circuit-bg { background-image: linear-gradient(rgba(0,102,204,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,102,204,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+        .prose h2 { color: #00d4ff; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; }
+        .prose p { color: #9ca3af; line-height: 1.8; margin-bottom: 1rem; }
+        .prose ul { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+        .prose ul li { color: #9ca3af; padding: 0.5rem 0; padding-left: 1.5rem; position: relative; }
+        .prose ul li::before { content: '✓'; color: #00ff88; position: absolute; left: 0; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center space-x-3 group cursor-pointer">
+                    <div class="relative w-12 h-12">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan to-brand-blue rounded-lg transform rotate-3 group-hover:rotate-6 transition-transform"></div>
+                        <div class="absolute inset-0 bg-brand-dark rounded-lg flex items-center justify-center border border-brand-cyan/30">
+                            <i class="fas fa-microchip text-brand-cyan text-xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h1>
+                        <p class="text-xs text-gray-400 tracking-widest uppercase">Killiney Shopping Centre</p>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#services" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Services</a>
+                    <a href="about.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="blog.html" class="text-brand-cyan text-sm font-medium uppercase tracking-wider">Blog</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Pricing</a>
+                    <a href="contact.html" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-semibold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Contact</a>
+                </div>
+                <button class="md:hidden text-2xl text-brand-cyan" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#services" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Services</a>
+                <a href="blog.html" class="block px-3 py-2 text-brand-cyan">Blog</a>
+                <a href="pricing.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Pricing</a>
+                <a href="contact.html" class="block px-3 py-2 text-brand-cyan font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article -->
+    <article class="pt-32 pb-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <div class="flex items-center gap-3 mb-8">
+                <a href="index.html" class="text-gray-400 hover:text-brand-cyan text-sm">Home</a>
+                <span class="text-gray-600">/</span>
+                <a href="blog.html" class="text-gray-400 hover:text-brand-cyan text-sm">Blog</a>
+                <span class="text-gray-600">/</span>
+                <span class="text-brand-cyan text-sm">iPhone Battery</span>
+            </div>
+
+            <!-- Header -->
+            <div class="mb-10">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-brand-cyan/20 text-brand-cyan rounded-full text-xs font-semibold uppercase">Phone Repair</span>
+                    <span class="text-gray-500 text-sm">March 10, 2026</span>
+                    <span class="text-gray-500 text-sm">• 4 min read</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">5 Signs Your iPhone Battery Needs Replacing</h1>
+                <p class="text-xl text-gray-400">Your iPhone battery won't last forever. Here's how to tell when it's time for a replacement — and why acting sooner saves you money.</p>
+            </div>
+
+            <!-- Featured Image -->
+            <div class="h-64 bg-gradient-to-br from-brand-blue/30 to-brand-cyan/10 rounded-2xl flex items-center justify-center mb-10">
+                <i class="fas fa-battery-half text-8xl text-brand-cyan/30"></i>
+            </div>
+
+            <!-- Content -->
+            <div class="prose">
+                <p>Every iPhone battery degrades over time. After about 500 charge cycles, your battery retains roughly 80% of its original capacity. But how do you know when it's actually time to get it replaced? Here are the five clearest signs.</p>
+
+                <h2>1. Your Phone Dies Before the Day Ends</h2>
+                <p>If you used to get through a full day on a single charge and now you're reaching for your charger by lunchtime, your battery is losing its ability to hold charge. This is the most common sign of battery wear.</p>
+
+                <h2>2. Unexpected Shutdowns</h2>
+                <p>Does your iPhone randomly switch off — even when the battery shows 20% or more? This happens when the battery can no longer deliver the power your phone needs. Apple may even show a "performance management" warning in Settings > Battery > Battery Health.</p>
+
+                <h2>3. Your Phone Gets Unusually Hot</h2>
+                <p>While some warmth during heavy use is normal, if your phone frequently gets hot during basic tasks like texting or browsing, the battery may be swelling or failing. A swelling battery is a safety concern — get it checked immediately.</p>
+
+                <h2>4. Battery Health Below 80%</h2>
+                <p>Go to <strong>Settings > Battery > Battery Health & Charging</strong>. If your Maximum Capacity is below 80%, Apple considers the battery significantly degraded. You may also see a message recommending service.</p>
+
+                <h2>5. Slow Performance</h2>
+                <p>Apple throttles CPU performance on iPhones with degraded batteries to prevent unexpected shutdowns. If your phone feels sluggish and laggy, a new battery might restore its speed — no need for a whole new phone.</p>
+
+                <h2>What Should You Do?</h2>
+                <p>If you're experiencing any of these signs, a battery replacement is one of the most cost-effective repairs you can get. At Gary's Tech Hub, we replace iPhone batteries in as little as 20 minutes:</p>
+
+                <ul>
+                    <li>Battery replacement from just <strong style="color: #00d4ff;">€39</strong></li>
+                    <li>Premium-quality cells that meet or exceed OEM specs</li>
+                    <li>12-month warranty on all battery replacements</li>
+                    <li>Walk in — no appointment needed</li>
+                    <li>Done while you wait or shop in Killiney Shopping Centre</li>
+                </ul>
+
+                <p>Don't suffer with a dying phone. Pop into Unit 12 at Killiney Shopping Centre, or <a href="contact.html" style="color: #00d4ff; text-decoration: underline;">book online</a> and we'll have you sorted in no time.</p>
+            </div>
+
+            <!-- Author & Share -->
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold">Gary</p>
+                            <p class="text-gray-500 text-sm">Founder & Lead Technician</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-gray-500 text-sm mr-2">Share:</span>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition-colors text-sm"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-600 transition-colors text-sm"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-sky-500 transition-colors text-sm"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-12 glass-effect rounded-2xl p-8 border border-brand-cyan/30 text-center">
+                <h3 class="text-xl font-bold mb-3">Need a Battery Replacement?</h3>
+                <p class="text-gray-400 mb-6">Walk in to Gary's Tech Hub or book online. From €39, done in 20 minutes.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contact.html?service=phone" class="px-6 py-3 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-bold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all">Book Now</a>
+                    <a href="phone-repairs.html" class="px-6 py-3 glass-effect rounded-full text-white font-semibold hover:bg-white/10 transition-all border border-white/20">View All Phone Repairs</a>
+                </div>
+            </div>
+
+            <!-- Related Posts -->
+            <div class="mt-16">
+                <h3 class="text-xl font-bold mb-6">Related Articles</h3>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <a href="blog-water-damage.html" class="glass-effect rounded-xl p-6 border border-gray-800 hover:border-brand-cyan/50 transition-all group block">
+                        <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-semibold">Phone Repair</span>
+                        <h4 class="font-bold mt-3 group-hover:text-brand-cyan transition-colors">Dropped Your Phone in Water? Do This Immediately</h4>
+                    </a>
+                    <a href="blog-screen-protector.html" class="glass-effect rounded-xl p-6 border border-gray-800 hover:border-brand-cyan/50 transition-all group block">
+                        <span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-full text-xs font-semibold">Tips</span>
+                        <h4 class="font-bold mt-3 group-hover:text-brand-cyan transition-colors">Screen Protectors: Are They Actually Worth It?</h4>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-microchip text-brand-cyan text-2xl"></i>
+                        <span class="text-2xl font-bold font-tech">Gary's Tech Hub</span>
+                    </div>
+                    <p class="text-gray-500 mb-4 max-w-sm">Professional tech repair and solutions in Killiney Shopping Centre.</p>
+                    <p class="text-sm text-gray-600">&copy; 2026 Gary's Tech Hub. All rights reserved.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Services</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="phone-repairs.html" class="hover:text-brand-cyan transition-colors">Phone Repairs</a></li>
+                        <li><a href="computer-repairs.html" class="hover:text-brand-cyan transition-colors">Computer Repairs</a></li>
+                        <li><a href="broadband.html" class="hover:text-brand-cyan transition-colors">Broadband Setup</a></li>
+                        <li><a href="ai-solutions.html" class="hover:text-brand-cyan transition-colors">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="about.html" class="hover:text-brand-cyan transition-colors">About Us</a></li>
+                        <li><a href="blog.html" class="hover:text-brand-cyan transition-colors">Blog</a></li>
+                        <li><a href="pricing.html" class="hover:text-brand-cyan transition-colors">Pricing</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-cyan transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+                <p>Killiney Shopping Centre &bull; Unit 12 &bull; Killiney, Co. Dublin, A96 DP22</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 ? 'rgba(10, 14, 26, 0.95)' : 'rgba(255, 255, 255, 0.05)';
+        });
+    </script>
+
+    <!-- AI Chatbot -->
+    <script src="chatbot.js"></script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/353123456789?text=Hi%20Gary's%20Tech%20Hub!%20I'd%20like%20to%20enquire%20about%20a%20repair." target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 hover:scale-110 transition-all group" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+        <span class="absolute right-16 bg-white text-gray-800 px-3 py-1 rounded-lg text-sm font-semibold shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Chat with us!</span>
+    </a>
+</body>
+</html>

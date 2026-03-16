@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Gary's Tech Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], tech: ['Orbitron', 'sans-serif'] },
+                    colors: { brand: { dark: '#0a0e1a', blue: '#0066cc', cyan: '#00d4ff', green: '#00ff88', accent: '#1e3a8a' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #0066cc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .circuit-bg { background-image: linear-gradient(rgba(0,102,204,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,102,204,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+        .blog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0, 102, 204, 0.2); }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center space-x-3 group cursor-pointer">
+                    <div class="relative w-12 h-12">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-cyan to-brand-blue rounded-lg transform rotate-3 group-hover:rotate-6 transition-transform"></div>
+                        <div class="absolute inset-0 bg-brand-dark rounded-lg flex items-center justify-center border border-brand-cyan/30">
+                            <i class="fas fa-microchip text-brand-cyan text-xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h1>
+                        <p class="text-xs text-gray-400 tracking-widest uppercase">Killiney Shopping Centre</p>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#services" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Services</a>
+                    <a href="about.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                    <a href="blog.html" class="text-brand-cyan text-sm font-medium uppercase tracking-wider">Blog</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">Pricing</a>
+                    <a href="faq.html" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider">FAQ</a>
+                    <a href="contact.html" class="px-6 py-2 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full text-white font-semibold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all transform hover:scale-105">Contact</a>
+                </div>
+                <button class="md:hidden text-2xl text-brand-cyan" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#services" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Services</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">About</a>
+                <a href="blog.html" class="block px-3 py-2 text-brand-cyan">Blog</a>
+                <a href="pricing.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">Pricing</a>
+                <a href="faq.html" class="block px-3 py-2 text-gray-300 hover:text-brand-cyan">FAQ</a>
+                <a href="contact.html" class="block px-3 py-2 text-brand-cyan font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-bold mb-6 font-tech">Tech <span class="gradient-text">Blog</span></h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">Tips, guides, and news from the team at Gary's Tech Hub. Stay up to date with the latest in tech repair, smart home, and AI.</p>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="blog-iphone-battery.html" class="block glass-effect rounded-3xl border border-gray-800 hover:border-brand-cyan/50 transition-all overflow-hidden group">
+                <div class="grid lg:grid-cols-2">
+                    <div class="h-64 lg:h-auto bg-gradient-to-br from-brand-blue/30 to-brand-cyan/10 flex items-center justify-center">
+                        <i class="fas fa-battery-half text-8xl text-brand-cyan/40 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8 lg:p-12 flex flex-col justify-center">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-brand-cyan/20 text-brand-cyan rounded-full text-xs font-semibold uppercase">Featured</span>
+                            <span class="text-gray-500 text-sm">March 10, 2026</span>
+                        </div>
+                        <h2 class="text-2xl lg:text-3xl font-bold mb-4 group-hover:text-brand-cyan transition-colors">5 Signs Your iPhone Battery Needs Replacing</h2>
+                        <p class="text-gray-400 mb-6">Is your iPhone dying before lunchtime? Learn the telltale signs that it's time for a battery replacement — and why you shouldn't ignore them.</p>
+                        <span class="text-brand-cyan font-semibold">Read More →</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Post 1 -->
+                <a href="blog-wifi-tips.html" class="blog-card glass-effect rounded-2xl border border-gray-800 hover:border-brand-cyan/50 transition-all duration-300 overflow-hidden group block">
+                    <div class="h-48 bg-gradient-to-br from-green-900/30 to-brand-blue/10 flex items-center justify-center">
+                        <i class="fas fa-wifi text-6xl text-green-400/40 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold">Broadband</span>
+                            <span class="text-gray-500 text-xs">March 5, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">7 Ways to Speed Up Your Home WiFi</h3>
+                        <p class="text-gray-400 text-sm">Struggling with slow internet? Try these simple tips before calling your provider. Number 4 makes the biggest difference.</p>
+                    </div>
+                </a>
+
+                <!-- Post 2 -->
+                <a href="blog-water-damage.html" class="blog-card glass-effect rounded-2xl border border-gray-800 hover:border-brand-cyan/50 transition-all duration-300 overflow-hidden group block">
+                    <div class="h-48 bg-gradient-to-br from-blue-900/30 to-brand-cyan/10 flex items-center justify-center">
+                        <i class="fas fa-tint text-6xl text-blue-400/40 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-semibold">Phone Repair</span>
+                            <span class="text-gray-500 text-xs">February 28, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">Dropped Your Phone in Water? Do This Immediately</h3>
+                        <p class="text-gray-400 text-sm">Forget the rice trick — here's what actually works when your phone takes a swim. Quick action can save your device.</p>
+                    </div>
+                </a>
+
+                <!-- Post 3 -->
+                <a href="blog-ai-beginners.html" class="blog-card glass-effect rounded-2xl border border-gray-800 hover:border-brand-cyan/50 transition-all duration-300 overflow-hidden group block">
+                    <div class="h-48 bg-gradient-to-br from-purple-900/30 to-brand-blue/10 flex items-center justify-center">
+                        <i class="fas fa-robot text-6xl text-purple-400/40 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-semibold">AI</span>
+                            <span class="text-gray-500 text-xs">February 20, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">AI for Beginners: How to Use ChatGPT in Everyday Life</h3>
+                        <p class="text-gray-400 text-sm">From writing emails to planning meals — discover practical ways AI can make your daily life easier. No tech degree needed.</p>
+                    </div>
+                </a>
+
+                <!-- Post 4 -->
+                <a href="blog-laptop-slow.html" class="blog-card glass-effect rounded-2xl border border-gray-800 hover:border-brand-cyan/50 transition-all duration-300 overflow-hidden group block">
+                    <div class="h-48 bg-gradient-to-br from-orange-900/30 to-brand-blue/10 flex items-center justify-center">
+                        <i class="fas fa-laptop text-6xl text-orange-400/40 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs font-semibold">Computers</span>
+                            <span class="text-gray-500 text-xs">February 14, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">Why Is My Laptop So Slow? Top 5 Causes & Fixes</h3>
+                        <p class="text-gray-400 text-sm">Before you buy a new laptop, check if these common issues are slowing yours down. An SSD upgrade could change everything.</p>
+                    </div>
+                </a>
+
+                <!-- Post 5 -->
+                <a href="blog-smart-home.html" class="blog-card glass-effect rounded-2xl border border-gray-800 hover:border-brand-cyan/50 transition-all duration-300 overflow-hidden group block">
+                    <div class="h-48 bg-gradient-to-br from-cyan-900/30 to-brand-blue/10 flex items-center justify-center">
+                        <i class="fas fa-home text-6xl text-cyan-400/40 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs font-semibold">Smart Home</span>
+                            <span class="text-gray-500 text-xs">February 7, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">Smart Home on a Budget: Getting Started for Under €100</h3>
+                        <p class="text-gray-400 text-sm">You don't need to spend a fortune to make your home smart. Here's how to get started with smart plugs, lights, and voice control.</p>
+                    </div>
+                </a>
+
+                <!-- Post 6 -->
+                <a href="blog-screen-protector.html" class="blog-card glass-effect rounded-2xl border border-gray-800 hover:border-brand-cyan/50 transition-all duration-300 overflow-hidden group block">
+                    <div class="h-48 bg-gradient-to-br from-red-900/30 to-brand-blue/10 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-6xl text-red-400/40 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-full text-xs font-semibold">Tips</span>
+                            <span class="text-gray-500 text-xs">January 30, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">Screen Protectors: Are They Actually Worth It?</h3>
+                        <p class="text-gray-400 text-sm">Tempered glass vs film vs nothing at all. We break down the pros, cons, and whether they really prevent cracks.</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="py-16 bg-black/30">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <div class="glass-effect rounded-3xl p-8 md:p-12 border border-gray-800">
+                <i class="fas fa-envelope-open-text text-4xl text-brand-cyan mb-4"></i>
+                <h2 class="text-2xl font-bold mb-4 font-tech">Stay <span class="gradient-text">Updated</span></h2>
+                <p class="text-gray-400 mb-6">Get tech tips, repair guides, and exclusive offers delivered to your inbox. No spam — just useful stuff.</p>
+                <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="event.preventDefault(); this.innerHTML='<p class=\'text-green-400 font-semibold py-3\'>✓ Thanks for subscribing!</p>';">
+                    <input type="email" required class="flex-1 px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white transition-colors" placeholder="your@email.com">
+                    <button type="submit" class="px-6 py-3 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold hover:shadow-lg hover:shadow-brand-cyan/50 transition-all whitespace-nowrap">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-microchip text-brand-cyan text-2xl"></i>
+                        <span class="text-2xl font-bold font-tech">Gary's Tech Hub</span>
+                    </div>
+                    <p class="text-gray-500 mb-4 max-w-sm">Professional tech repair and solutions in Killiney Shopping Centre.</p>
+                    <p class="text-sm text-gray-600">&copy; 2026 Gary's Tech Hub. All rights reserved.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Services</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="phone-repairs.html" class="hover:text-brand-cyan transition-colors">Phone Repairs</a></li>
+                        <li><a href="computer-repairs.html" class="hover:text-brand-cyan transition-colors">Computer Repairs</a></li>
+                        <li><a href="broadband.html" class="hover:text-brand-cyan transition-colors">Broadband Setup</a></li>
+                        <li><a href="ai-solutions.html" class="hover:text-brand-cyan transition-colors">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="about.html" class="hover:text-brand-cyan transition-colors">About Us</a></li>
+                        <li><a href="blog.html" class="hover:text-brand-cyan transition-colors">Blog</a></li>
+                        <li><a href="pricing.html" class="hover:text-brand-cyan transition-colors">Pricing</a></li>
+                        <li><a href="faq.html" class="hover:text-brand-cyan transition-colors">FAQ</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-cyan transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+                <p>Killiney Shopping Centre &bull; Unit 12 &bull; Killiney, Co. Dublin, A96 DP22</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 ? 'rgba(10, 14, 26, 0.95)' : 'rgba(255, 255, 255, 0.05)';
+        });
+    </script>
+
+    <!-- AI Chatbot -->
+    <script src="chatbot.js"></script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/353123456789?text=Hi%20Gary's%20Tech%20Hub!%20I'd%20like%20to%20enquire%20about%20a%20repair." target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 hover:scale-110 transition-all group" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+        <span class="absolute right-16 bg-white text-gray-800 px-3 py-1 rounded-lg text-sm font-semibold shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Chat with us!</span>
+    </a>
+</body>
+</html>
