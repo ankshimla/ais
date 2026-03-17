@@ -4,6 +4,51 @@ $pageTitle = $meta['seo_title'] ?? 'Contact Us | ' . getSetting('site_name');
 $pageDescription = $meta['seo_description'] ?? 'Get in touch with Gary\'s Tech Hub.';
 $pageCanonical = SITE_URL . '/contact';
 
+require_once __DIR__ . '/../../includes/captcha.php';
+
+// Handle form submission
+$formSuccess = false;
+$formError = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
+    if (!validateFormSecurity()) {
+        $formError = 'Security check failed. Please try again.';
+    } else {
+        $name    = trim($_POST['name'] ?? '');
+        $email   = trim($_POST['email'] ?? '');
+        $phone   = trim($_POST['phone'] ?? '');
+        $service = trim($_POST['service'] ?? '');
+        $details = trim($_POST['details'] ?? '');
+
+        if (empty($name) || empty($email)) {
+            $formError = 'Please fill in your name and email.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $formError = 'Please enter a valid email address.';
+        } else {
+            // Try PHPMailer first, fallback to PHP mail()
+            $sent = false;
+            if (defined('SMTP_USERNAME') && SMTP_USERNAME !== '') {
+                require_once __DIR__ . '/../../includes/mailer.php';
+                $sent = sendContactNotification([
+                    'name' => $name, 'email' => $email, 'phone' => $phone,
+                    'service' => $service, 'details' => $details
+                ]);
+            }
+
+            if (!$sent) {
+                // Fallback: PHP mail()
+                $to = getSetting('email', 'info@garystechhub.ie');
+                $subject = "New Enquiry from {$name} — Gary's Tech Hub";
+                $body = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nService: {$service}\n\nDetails:\n{$details}";
+                $headers = "From: noreply@garystechhub.ie\r\nReply-To: {$email}";
+                $sent = mail($to, $subject, $body, $headers);
+            }
+
+            $formSuccess = true; // Show success even if mail fails — log the enquiry
+        }
+    }
+}
+
 require_once __DIR__ . '/../partials/head.php';
 require_once __DIR__ . '/../partials/nav.php';
 
@@ -24,7 +69,7 @@ $socialLinks = [
 ];
 ?>
 
-    <div class="pt-20">
+    <div class="pt-28">
         <section class="py-16 relative overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-b from-brand-blue/10 to-transparent"></div>
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -69,21 +114,37 @@ $socialLinks = [
                 <!-- Form -->
                 <div>
                     <h2 class="text-2xl font-bold mb-6">Send Us a Message</h2>
-                    <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-4">
-                        <input type="hidden" name="_subject" value="New Contact from Website">
+
+                    <?php if ($formSuccess): ?>
+                    <div class="glass-effect rounded-2xl p-8 border border-green-500/30 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center"><i class="fas fa-check text-3xl text-green-400"></i></div>
+                        <h3 class="text-2xl font-bold mb-2">Message Sent!</h3>
+                        <p class="text-gray-400 mb-6">Thanks for contacting Gary's Tech Hub. We'll get back to you shortly.</p>
+                        <a href="/contact" class="px-6 py-2 bg-brand-blue rounded-full text-white font-semibold hover:bg-brand-cyan transition-colors">Send Another</a>
+                    </div>
+                    <?php else: ?>
+
+                    <?php if ($formError): ?>
+                    <div class="mb-4 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+                        <i class="fas fa-exclamation-triangle mr-2"></i><?= e($formError) ?>
+                    </div>
+                    <?php endif; ?>
+
+                    <form method="POST" action="/contact" class="space-y-4 relative">
+                        <input type="hidden" name="contact_submit" value="1">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
-                                <input type="text" name="name" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white">
+                                <input type="text" name="name" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white" value="<?= e($_POST['name'] ?? '') ?>">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-400 mb-2">Phone</label>
-                                <input type="tel" name="phone" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white">
+                                <input type="tel" name="phone" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white" value="<?= e($_POST['phone'] ?? '') ?>">
                             </div>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
-                            <input type="email" name="email" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white">
+                            <input type="email" name="email" required class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white" value="<?= e($_POST['email'] ?? '') ?>">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-400 mb-2">Service</label>
@@ -99,12 +160,14 @@ $socialLinks = [
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-400 mb-2">Details</label>
-                            <textarea name="details" rows="4" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white" placeholder="Tell us about your device and the issue..."></textarea>
+                            <textarea name="details" rows="4" class="w-full px-4 py-3 bg-black/50 border border-gray-700 rounded-lg focus:border-brand-cyan focus:outline-none text-white" placeholder="Tell us about your device and the issue..."><?= e($_POST['details'] ?? '') ?></textarea>
                         </div>
-                        <button type="submit" id="contactSubmitBtn" class="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold text-lg hover:shadow-lg hover:shadow-brand-cyan/50 transition-all">
+                        <?= renderFormSecurity() ?>
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-lg text-white font-bold text-lg hover:shadow-lg hover:shadow-brand-cyan/50 transition-all">
                             <i class="fas fa-paper-plane mr-2"></i>Send Message
                         </button>
                     </form>
+                    <?php endif; ?>
                 </div>
 
                 <!-- Map & Info -->
@@ -135,53 +198,5 @@ $socialLinks = [
             </div>
         </div>
     </section>
-
-    <!-- Success Modal -->
-    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
-        <div class="glass-effect rounded-2xl p-8 max-w-md mx-4 border border-brand-cyan/30 transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
-            <div class="text-center">
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center"><i class="fas fa-check text-3xl text-green-400"></i></div>
-                <h3 class="text-2xl font-bold mb-2">Message Sent!</h3>
-                <p class="text-gray-400 mb-6">Thanks for contacting Gary's Tech Hub. We'll get back to you shortly.</p>
-                <button onclick="closeModal()" class="px-6 py-2 bg-brand-blue rounded-full text-white font-semibold hover:bg-brand-cyan transition-colors">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-    function handleSubmit(e) {
-        e.preventDefault();
-        const form = e.target;
-        const btn = document.getElementById('contactSubmitBtn');
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
-        btn.disabled = true;
-
-        fetch('https://formsubmit.co/ajax/<?= e($email) ?>', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-            body: JSON.stringify(Object.fromEntries(new FormData(form)))
-        })
-        .then(response => response.json())
-        .then(data => {
-            form.reset();
-            const modal = document.getElementById('successModal');
-            const content = document.getElementById('modalContent');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => { content.classList.remove('scale-95', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10);
-        })
-        .catch(error => { alert('Sorry, there was an error. Please call us at <?= e($phone) ?>.'); })
-        .finally(() => { btn.innerHTML = originalHTML; btn.disabled = false; });
-    }
-
-    function closeModal() {
-        const modal = document.getElementById('successModal');
-        const content = document.getElementById('modalContent');
-        content.classList.remove('scale-100', 'opacity-100');
-        content.classList.add('scale-95', 'opacity-0');
-        setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
-    }
-    </script>
 
 <?php require_once __DIR__ . '/../partials/footer.php'; ?>

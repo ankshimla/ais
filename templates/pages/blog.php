@@ -12,7 +12,7 @@ $categories = db()->fetchAll("SELECT * FROM blog_categories ORDER BY name");
 $featured = !empty($posts) ? $posts[0] : null;
 ?>
 
-    <div class="pt-20">
+    <div class="pt-28">
         <section class="py-16 relative overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-b from-brand-blue/10 to-transparent"></div>
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

@@ -22,16 +22,43 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
 ?>
 
     <!-- Shop Banner -->
-    <div class="pt-20">
-        <div class="w-full bg-gradient-to-r from-brand-dark via-brand-blue/30 to-brand-dark py-8">
-            <div class="max-w-5xl mx-auto px-4 flex items-center justify-center">
-                <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" style="height: 90px; padding: 10px;" class="object-contain">
+    <div class="pt-28">
+        <div class="w-full relative overflow-hidden py-10" style="background: linear-gradient(135deg, rgba(10,14,26,1) 0%, rgba(0,102,255,0.15) 30%, rgba(0,212,255,0.1) 50%, rgba(0,102,255,0.15) 70%, rgba(10,14,26,1) 100%);">
+            <!-- Animated background elements -->
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute top-0 left-1/4 w-32 h-32 bg-brand-cyan/10 rounded-full blur-3xl animate-pulse"></div>
+                <div class="absolute bottom-0 right-1/4 w-40 h-40 bg-brand-blue/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 0.5s;"></div>
+                <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, rgba(0,212,255,0.05) 1px, transparent 0); background-size: 30px 30px;"></div>
+            </div>
+            <div class="relative max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-6">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-2xl opacity-20 blur group-hover:opacity-40 transition-opacity"></div>
+                    <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" style="height: 90px; width: auto; padding: 10px;" class="relative object-contain rounded-xl">
+                </div>
+                <div class="hidden md:block h-12 w-px bg-gradient-to-b from-transparent via-brand-cyan/40 to-transparent"></div>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-cyan/30 text-brand-cyan bg-brand-cyan/5">
+                        <i class="fas fa-tools mr-1"></i>Repairs
+                    </span>
+                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-blue/30 text-blue-400 bg-brand-blue/5">
+                        <i class="fas fa-mobile-alt mr-1"></i>Phones
+                    </span>
+                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-purple-500/30 text-purple-400 bg-purple-500/5">
+                        <i class="fas fa-headphones mr-1"></i>Accessories
+                    </span>
+                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-green-500/30 text-green-400 bg-green-500/5">
+                        <i class="fas fa-wifi mr-1"></i>Broadband
+                    </span>
+                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-yellow-500/30 text-yellow-400 bg-yellow-500/5">
+                        <i class="fas fa-robot mr-1"></i>AI
+                    </span>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient">
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient" style="margin-top: 20px;">
         <div class="absolute inset-0 overflow-hidden">
             <div class="absolute top-20 left-10 w-72 h-72 bg-brand-blue/20 rounded-full blur-3xl animate-pulse-slow"></div>
             <div class="absolute bottom-20 right-10 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
@@ -70,7 +97,7 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
                 </div>
             </div>
             <!-- Service Icons -->
-            <div class="grid grid-cols-2 md:grid-cols-6 gap-4 max-w-5xl mx-auto mt-16">
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-4 max-w-5xl mx-auto mt-16 mb-20">
                 <?php
                 $icons = [
                     ['fa-mobile-alt', 'Phones'], ['fa-headphones', 'Accessories'], ['fa-laptop', 'Computers'],
@@ -85,7 +112,7 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
                 <?php endforeach; ?>
             </div>
         </div>
-        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
             <i class="fas fa-chevron-down text-brand-cyan text-2xl"></i>
         </div>
     </section>

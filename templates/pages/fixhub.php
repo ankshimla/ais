@@ -16,7 +16,7 @@ require_once __DIR__ . '/../partials/nav.php';
 .category-pill.active { background: rgba(0, 102, 255, 0.2); color: #00d4ff; border-color: rgba(0, 212, 255, 0.3); }
 </style>
 
-<div class="pt-20">
+<div class="pt-28">
     <!-- Auth Gate -->
     <div id="authGate">
         <section class="py-12">

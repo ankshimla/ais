@@ -11,7 +11,7 @@ $testimonials = db()->fetchAll("SELECT * FROM testimonials WHERE is_active = 1 O
 ?>
 
     <!-- Shop Banner -->
-    <div class="pt-20">
+    <div class="pt-28">
         <div class="w-full bg-gradient-to-r from-brand-dark via-brand-blue/30 to-brand-dark py-8">
             <div class="max-w-5xl mx-auto px-4 flex items-center justify-center gap-6">
                 <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="Logo" class="h-16 w-16 rounded-xl object-cover">

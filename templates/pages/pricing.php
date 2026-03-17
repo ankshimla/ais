@@ -10,7 +10,7 @@ require_once __DIR__ . '/../partials/nav.php';
 $parentServices = getServices();
 ?>
 
-    <div class="pt-20">
+    <div class="pt-28">
         <section class="py-16 relative overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-b from-brand-blue/10 to-transparent"></div>
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

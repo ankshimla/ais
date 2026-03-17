@@ -17,6 +17,7 @@ RewriteRule ^includes/ - [F]
 RewriteRule ^templates/ - [F]
 RewriteRule ^src/ - [F]
 RewriteRule ^node_modules/ - [F]
+RewriteRule ^vendor/ - [F]
 
 # Allow direct access to static assets
 RewriteCond %{REQUEST_URI} ^/assets/ [OR]

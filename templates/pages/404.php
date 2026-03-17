@@ -6,7 +6,7 @@ require_once __DIR__ . '/../partials/head.php';
 require_once __DIR__ . '/../partials/nav.php';
 ?>
 
-    <div class="pt-20 min-h-screen flex items-center justify-center">
+    <div class="pt-28 min-h-screen flex items-center justify-center">
         <div class="text-center px-4">
             <div class="text-8xl font-bold font-tech gradient-text mb-4">404</div>
             <h1 class="text-3xl font-bold mb-4">Page Not Found</h1>
