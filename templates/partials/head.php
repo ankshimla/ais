@@ -33,6 +33,23 @@ $seoDesc = $pageDescription ?? getSetting('hero_subheading', '');
     <meta name="geo.region" content="IE-D">
     <meta name="geo.placename" content="<?= e(getSetting('city', 'Killiney')) ?>, <?= e(getSetting('county', 'Dublin')) ?>">
     <link href="<?= SITE_URL ?>/assets/fontawesome/css/all.min.css" rel="stylesheet">
+    <script>
+    // Font Awesome fallback: if local FA fails to load, use CDN
+    document.addEventListener('DOMContentLoaded', function() {
+        var testIcon = document.createElement('i');
+        testIcon.className = 'fas fa-check';
+        testIcon.style.cssText = 'position:absolute;left:-9999px;';
+        document.body.appendChild(testIcon);
+        var computed = window.getComputedStyle(testIcon, ':before').content;
+        if (!computed || computed === 'none' || computed === 'normal' || computed === '""') {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
+            document.head.appendChild(link);
+        }
+        document.body.removeChild(testIcon);
+    });
+    </script>
     <link href="<?= SITE_URL ?>/assets/css/styles.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
     <?= renderSchema() ?>

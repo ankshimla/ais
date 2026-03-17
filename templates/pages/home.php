@@ -97,7 +97,7 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
                 </div>
             </div>
             <!-- Service Icons -->
-            <div class="grid grid-cols-2 md:grid-cols-6 gap-4 max-w-5xl mx-auto mt-16 mb-20">
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-4 max-w-5xl mx-auto mt-16">
                 <?php
                 $icons = [
                     ['fa-mobile-alt', 'Phones'], ['fa-headphones', 'Accessories'], ['fa-laptop', 'Computers'],
@@ -111,9 +111,10 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
                 </div>
                 <?php endforeach; ?>
             </div>
-        </div>
-        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
-            <i class="fas fa-chevron-down text-brand-cyan text-2xl"></i>
+            <!-- Scroll Down Arrow -->
+            <div class="flex justify-center mt-10 mb-6 animate-bounce">
+                <i class="fas fa-chevron-down text-brand-cyan text-2xl"></i>
+            </div>
         </div>
     </section>
 
