@@ -24,12 +24,8 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
     <!-- Shop Banner -->
     <div class="pt-20">
         <div class="w-full bg-gradient-to-r from-brand-dark via-brand-blue/30 to-brand-dark py-8">
-            <div class="max-w-5xl mx-auto px-4 flex items-center justify-center gap-6">
-                <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" class="h-16 w-16 rounded-xl object-cover">
-                <div class="text-center">
-                    <h2 class="text-3xl md:text-4xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h2>
-                    <p class="text-gray-400 text-sm tracking-widest uppercase mt-1">Repairs &bull; Phones &bull; Accessories &bull; Computers &bull; Broadband &bull; AI</p>
-                </div>
+            <div class="max-w-5xl mx-auto px-4 flex items-center justify-center">
+                <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" style="height: 90px; padding: 10px;" class="object-contain">
             </div>
         </div>
     </div>

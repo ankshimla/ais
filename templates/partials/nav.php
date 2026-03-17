@@ -7,12 +7,8 @@ $parentServices = getServices();
     <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <a href="/" class="flex items-center space-x-3 group cursor-pointer">
-                    <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" class="h-12 w-12 rounded-lg object-cover flex-shrink-0">
-                    <div>
-                        <h1 class="text-2xl font-bold font-tech tracking-wider">Gary's <span class="text-brand-cyan">Tech</span> Hub</h1>
-                        <p class="text-xs text-gray-400 tracking-widest uppercase"><?= e(getSetting('address', 'Killiney Shopping Centre')) ?></p>
-                    </div>
+                <a href="/" class="flex items-center group cursor-pointer">
+                    <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" style="height: 90px; padding: 10px;" class="object-contain flex-shrink-0">
                 </a>
 
                 <div class="hidden md:flex items-center space-x-8">

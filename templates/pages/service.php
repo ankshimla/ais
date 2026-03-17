@@ -110,7 +110,7 @@ $phone = getSetting('phone');
     <!-- CTA -->
     <section class="py-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="glass-effect rounded-2xl p-12 border border-brand-cyan/30 bg-gradient-to-br from-brand-blue/10 to-brand-cyan/5">
+            <div class="glass-effect rounded-2xl border border-brand-cyan/30 bg-gradient-to-br from-brand-blue/10 to-brand-cyan/5" style="padding: 10px;">
                 <h2 class="text-3xl font-bold mb-4">Need <?= e($service['title']) ?>?</h2>
                 <p class="text-gray-400 mb-8">Contact us today for a free quote. Same-day service available.</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
