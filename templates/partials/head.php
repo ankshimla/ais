@@ -54,6 +54,9 @@ $seoDesc = $pageDescription ?? getSetting('hero_subheading', '');
     </script>
     <link href="<?= SITE_URL ?>/assets/css/styles.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <?php $customCss = getSetting('custom_css', ''); if (!empty($customCss)): ?>
+    <style id="custom-css"><?= $customCss ?></style>
+    <?php endif; ?>
     <?= renderSchema() ?>
 </head>
 <body class="bg-brand-dark text-white font-sans overflow-x-hidden circuit-bg">

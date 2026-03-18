@@ -23,36 +23,27 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
 
     <!-- Shop Banner -->
     <div class="pt-32">
-        <div class="w-full relative overflow-hidden py-10" style="background: linear-gradient(135deg, rgba(10,14,26,1) 0%, rgba(0,102,255,0.15) 30%, rgba(0,212,255,0.1) 50%, rgba(0,102,255,0.15) 70%, rgba(10,14,26,1) 100%);">
-            <!-- Animated background elements -->
+        <div class="w-full relative overflow-hidden py-8" style="background: linear-gradient(135deg, rgba(10,14,26,1) 0%, rgba(0,102,255,0.15) 30%, rgba(0,212,255,0.1) 50%, rgba(0,102,255,0.15) 70%, rgba(10,14,26,1) 100%);">
             <div class="absolute inset-0 overflow-hidden">
                 <div class="absolute top-0 left-1/4 w-32 h-32 bg-brand-cyan/10 rounded-full blur-3xl animate-pulse"></div>
                 <div class="absolute bottom-0 right-1/4 w-40 h-40 bg-brand-blue/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 0.5s;"></div>
-                <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, rgba(0,212,255,0.05) 1px, transparent 0); background-size: 30px 30px;"></div>
             </div>
-            <div class="relative max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-6">
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-2xl opacity-20 blur group-hover:opacity-40 transition-opacity"></div>
-                    <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" style="height: 90px; width: auto; padding: 10px;" class="relative object-contain rounded-xl">
-                </div>
-                <div class="hidden md:block h-12 w-px bg-gradient-to-b from-transparent via-brand-cyan/40 to-transparent"></div>
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-cyan/30 text-brand-cyan bg-brand-cyan/5">
-                        <i class="fas fa-tools mr-1"></i>Repairs
-                    </span>
-                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-blue/30 text-blue-400 bg-brand-blue/5">
-                        <i class="fas fa-mobile-alt mr-1"></i>Phones
-                    </span>
-                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-purple-500/30 text-purple-400 bg-purple-500/5">
-                        <i class="fas fa-headphones mr-1"></i>Accessories
-                    </span>
-                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-green-500/30 text-green-400 bg-green-500/5">
-                        <i class="fas fa-wifi mr-1"></i>Broadband
-                    </span>
-                    <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-yellow-500/30 text-yellow-400 bg-yellow-500/5">
-                        <i class="fas fa-robot mr-1"></i>AI
-                    </span>
-                </div>
+            <div class="relative max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-center gap-4">
+                <a href="/services/phone-repairs" class="px-6 py-3 text-sm font-bold rounded-full border-2 border-brand-cyan/40 text-brand-cyan bg-brand-cyan/5 hover:bg-brand-cyan/20 transition-all hover:scale-105">
+                    <i class="fas fa-tools mr-2"></i>Repairs
+                </a>
+                <a href="/services/phones" class="px-6 py-3 text-sm font-bold rounded-full border-2 border-brand-blue/40 text-blue-400 bg-brand-blue/5 hover:bg-brand-blue/20 transition-all hover:scale-105">
+                    <i class="fas fa-mobile-alt mr-2"></i>Phones
+                </a>
+                <a href="/services/accessories" class="px-6 py-3 text-sm font-bold rounded-full border-2 border-purple-500/40 text-purple-400 bg-purple-500/5 hover:bg-purple-500/20 transition-all hover:scale-105">
+                    <i class="fas fa-headphones mr-2"></i>Accessories
+                </a>
+                <a href="/services/broadband" class="px-6 py-3 text-sm font-bold rounded-full border-2 border-green-500/40 text-green-400 bg-green-500/5 hover:bg-green-500/20 transition-all hover:scale-105">
+                    <i class="fas fa-wifi mr-2"></i>Broadband
+                </a>
+                <a href="/services/ai" class="px-6 py-3 text-sm font-bold rounded-full border-2 border-yellow-500/40 text-yellow-400 bg-yellow-500/5 hover:bg-yellow-500/20 transition-all hover:scale-105">
+                    <i class="fas fa-robot mr-2"></i>AI
+                </a>
             </div>
         </div>
     </div>

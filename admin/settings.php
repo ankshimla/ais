@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCSRFToken($_POST[CSRF_TOKEN_N
         'whatsapp', 'business_hours', 'google_maps',
         'primary_color', 'secondary_color', 'accent_color',
         'facebook', 'instagram', 'tiktok', 'youtube', 'linkedin', 'twitter',
-        'logo_height', 'logo_width'
+        'logo_height', 'logo_width', 'custom_css'
     ];
     foreach ($fields as $field) {
         if (isset($_POST[$field])) {
@@ -34,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCSRFToken($_POST[CSRF_TOKEN_N
         <a class="tab" data-tab="tab-contact">Contact</a>
         <a class="tab" data-tab="tab-branding">Branding</a>
         <a class="tab" data-tab="tab-social">Social Media</a>
+        <a class="tab" data-tab="tab-css">Custom CSS</a>
     </div>
 
     <div id="tab-general" class="tab-content active">
@@ -166,6 +167,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCSRFToken($_POST[CSRF_TOKEN_N
                     <label><i class="fab fa-x-twitter"></i> X (Twitter)</label>
                     <input type="url" name="twitter" value="<?= e(getSetting('twitter')) ?>">
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-css" class="tab-content">
+        <div class="card">
+            <h3 style="margin-bottom: 1rem;">Custom CSS</h3>
+            <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem;">Add custom CSS rules here. These will be loaded <strong>after</strong> the main stylesheet, so they will override default styles.</p>
+            <div class="form-group">
+                <label>CSS Code</label>
+                <textarea name="custom_css" style="min-height: 300px; font-family: 'Courier New', monospace; font-size: 13px; white-space: pre; tab-size: 2; background: #1a1a2e; color: #00d4ff; border: 1px solid #333; border-radius: 8px; padding: 1rem;"><?= e(getSetting('custom_css', '')) ?></textarea>
             </div>
         </div>
     </div>
