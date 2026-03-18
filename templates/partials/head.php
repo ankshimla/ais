@@ -13,6 +13,8 @@ $seoDesc = $pageDescription ?? getSetting('hero_subheading', '');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($seoTitle) ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?= SITE_URL ?>/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="<?= SITE_URL ?>/favicon.ico">
     <meta name="description" content="<?= e($seoDesc) ?>">
     <?php if (!empty($pageCanonical)): ?>
     <link rel="canonical" href="<?= e($pageCanonical) ?>">

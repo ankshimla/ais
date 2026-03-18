@@ -22,7 +22,7 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
 ?>
 
     <!-- Shop Banner -->
-    <div style="margin-top: 200px;">
+    <div class="pt-32">
         <div class="w-full relative overflow-hidden py-10" style="background: linear-gradient(135deg, rgba(10,14,26,1) 0%, rgba(0,102,255,0.15) 30%, rgba(0,212,255,0.1) 50%, rgba(0,102,255,0.15) 70%, rgba(10,14,26,1) 100%);">
             <!-- Animated background elements -->
             <div class="absolute inset-0 overflow-hidden">
@@ -58,7 +58,7 @@ $ctaText = getSetting('homepage_cta_text', 'Visit us in Killiney Shopping Centre
     </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient" style="margin-top: 20px;">
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient">
         <div class="absolute inset-0 overflow-hidden">
             <div class="absolute top-20 left-10 w-72 h-72 bg-brand-blue/20 rounded-full blur-3xl animate-pulse-slow"></div>
             <div class="absolute bottom-20 right-10 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>

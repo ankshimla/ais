@@ -11,39 +11,21 @@ $phone = getSetting('phone', '+353 87 645 8519');
                     <img src="<?= SITE_URL ?>/uploads/<?= e($logo) ?>" alt="<?= e(getSetting('site_name')) ?> Logo" style="height: 90px; width: auto; padding: 10px;" class="object-contain">
                 </a>
 
-                <!-- Desktop Mega Menu -->
+                <!-- Desktop Navigation -->
                 <div class="hidden lg:flex items-center space-x-6">
-                    <!-- Services Mega Menu -->
-                    <div class="relative group" id="megaMenuTrigger">
-                        <button class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider flex items-center gap-1 py-2">
+                    <!-- Services Dropdown -->
+                    <div class="relative group" id="servicesDropdown">
+                        <a href="/#services" class="text-gray-300 hover:text-brand-cyan transition-colors text-sm font-medium uppercase tracking-wider flex items-center gap-1 py-2">
                             Services <i class="fas fa-chevron-down text-xs transition-transform group-hover:rotate-180"></i>
-                        </button>
-                        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                            <div class="bg-brand-dark/98 backdrop-blur-xl border border-gray-700 rounded-2xl shadow-2xl shadow-black/50 p-6" style="min-width: 600px;">
-                                <div class="grid grid-cols-2 gap-4">
-                                    <?php foreach ($parentServices as $svc):
-                                        $subServices = getServices($svc['id']);
-                                    ?>
-                                    <a href="/services/<?= e($svc['slug']) ?>" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors group/item">
-                                        <div class="w-10 h-10 bg-gradient-to-br from-brand-blue to-brand-cyan rounded-lg flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
-                                            <i class="fas <?= e($svc['icon'] ?: 'fa-cog') ?> text-white text-sm"></i>
-                                        </div>
-                                        <div>
-                                            <div class="font-semibold text-sm text-white group-hover/item:text-brand-cyan transition-colors"><?= e($svc['title']) ?></div>
-                                            <?php if (!empty($subServices)): ?>
-                                            <div class="text-xs text-gray-500 mt-0.5"><?= e(implode(', ', array_slice(array_column($subServices, 'title'), 0, 3))) ?></div>
-                                            <?php endif; ?>
-                                        </div>
-                                    </a>
-                                    <?php endforeach; ?>
-                                </div>
-                                <div class="mt-4 pt-4 border-t border-gray-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2 text-xs text-gray-500">
-                                        <i class="fas fa-bolt text-yellow-400"></i>
-                                        <span>Same-day emergency repairs available</span>
-                                    </div>
-                                    <a href="/contact" class="text-xs text-brand-cyan hover:underline">Get a Quote &rarr;</a>
-                                </div>
+                        </a>
+                        <div class="absolute top-full left-0 mt-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="bg-brand-dark/98 backdrop-blur-xl border border-gray-700 rounded-xl shadow-2xl shadow-black/50 py-2 min-w-[220px]">
+                                <?php foreach ($parentServices as $svc): ?>
+                                <a href="/services/<?= e($svc['slug']) ?>" class="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:text-brand-cyan hover:bg-white/5 transition-colors">
+                                    <i class="fas <?= e($svc['icon'] ?: 'fa-cog') ?> text-brand-cyan text-sm w-5 text-center"></i>
+                                    <span class="text-sm font-medium"><?= e($svc['title']) ?></span>
+                                </a>
+                                <?php endforeach; ?>
                             </div>
                         </div>
                     </div>
@@ -59,13 +41,14 @@ $phone = getSetting('phone', '+353 87 645 8519');
                     </a>
                 </div>
 
+                <!-- Mobile Hamburger -->
                 <button class="lg:hidden text-2xl text-brand-cyan" onclick="toggleMobileMenu()">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu -->
+        <!-- Mobile Menu (mega-style with icons and categories) -->
         <div id="mobileMenu" class="hidden lg:hidden glass-effect border-t border-gray-800">
             <div class="px-4 pt-2 pb-6 space-y-1">
                 <div class="text-xs text-gray-500 uppercase tracking-wider px-3 py-2 mt-2">Services</div>
